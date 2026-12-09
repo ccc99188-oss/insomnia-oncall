@@ -1,0 +1,17 @@
+{
+  "name": "值班常見主訴：病人睡不著怎麼辦？",
+  "short_name": "值班失眠",
+  "description": "實習醫學生值班講義：排除譫妄、戒斷與次發原因，依睡眠型態與風險選藥；附 4AT、PAWSS、CIWA-Ar 計算器。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f8fa",
+  "theme_color": "#2f5d8a",
+  "lang": "zh-Hant",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

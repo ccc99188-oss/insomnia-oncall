@@ -4,6 +4,8 @@ const fs = require("fs");
 const path = require("path");
 
 const root = path.join(__dirname, "..");
+const calcs = require("./calculators.js");
+const crypto = require("crypto");
 const md = fs.readFileSync(path.join(root, "content", "content.md"), "utf8");
 
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -14,6 +16,7 @@ function inline(text) {
   let s = text.replace(/`([^`]+)`/g, (m, c) => { codes.push(c); return `\u0000${codes.length - 1}\u0000`; });
   s = esc(s);
   s = s.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, (m, t, u) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`);
+  s = s.replace(/\[([^\]]+)\]\((#[\w-]+)\)/g, (m, t, u) => `<a href="${u}">${t}</a>`);
   s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   s = s.replace(/(^|[^*])\*([^*\s][^*]*?)\*(?!\*)/g, "$1<em>$2</em>");
   // evidence tags like [AASM 2017] / [臨床經驗]
@@ -73,6 +76,8 @@ function render(src) {
     const line = lines[i];
     if (!line.trim()) { i++; continue; }
     if (line === "{{FLOWCHART}}") { out += flowchart(); i++; continue; }
+    const cm = line.match(/^\{\{CALC:(\w+)\}\}$/);
+    if (cm) { out += calcs[cm[1]](inline); i++; continue; }
     if (line.startsWith("```")) {
       const buf = [];
       i++;
@@ -89,9 +94,11 @@ function render(src) {
     let m;
     if ((m = line.match(/^(#{1,3}) (.*)$/))) {
       const level = m[1].length;
-      const text = m[2];
+      let text = m[2];
       if (level === 1) { i++; continue; } // title is in the header
-      const id = slug();
+      let id = slug();
+      const idm = text.match(/^(.*?)\s*\{#([\w-]+)\}$/);
+      if (idm) { text = idm[1]; id = idm[2]; }
       if (level === 2) {
         if (sectionOpen) out += "</section>";
         out += `<section class="chapter" id="${id}">`;
@@ -141,8 +148,9 @@ function flowchart() {
   const t = (x, y, s, cls = "") => `<text class="${cls}" x="${x}" y="${y}" text-anchor="middle">${s}</text>`;
   const arrow = d => `<path d="${d}" marker-end="url(#fc-arrow)"/>`;
   const plain = d => `<path d="${d}"/>`;
-  const flag = (cx, name, a, b, k = "warn") =>
-    box(cx, 308, 128, 72, k) + t(cx, 332, name, "fc-name") + t(cx, 352, a, "fc-small") + t(cx, 368, b, "fc-small");
+  const link = (href, inner, label) => `<a class="fc-link" href="#${href}" aria-label="${label}"><title>${label}</title>${inner}</a>`;
+  const flag = (cx, name, a, b, href, k = "warn") =>
+    link(href, box(cx, 308, 128, 72, k) + t(cx, 332, name, "fc-name") + t(cx, 352, a, "fc-small") + t(cx, 368, b, "fc-small"), `跳到：${name}`);
   return `<figure class="flow">
 <svg viewBox="0 0 760 684" role="img" aria-label="值班流程：先看病人，排除四類紅旗後才是單純失眠">
 <defs><marker id="fc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fc-head"/></marker></defs>
@@ -154,21 +162,21 @@ ${arrow("M380 380V404")}${plain("M380 452V474")}${plain("M250 474H510")}${arrow(
 ${plain("M250 568V590H510")}${plain("M510 568V590")}${arrow("M380 590V612")}
 </g>
 ${box(380, 56, 300, 48, "plain")}${t(380, 84, "護理師來電：病人睡不著")}
-${box(380, 122, 440, 64, "plain")}${t(380, 146, "電話中先問護理師", "fc-name")}${t(380, 168, "生命徵象、意識狀態、今晚是否給過 PRN、居家安眠藥", "fc-small fc-quiet")}
-${box(380, 204, 240, 48, "accent")}${t(380, 232, "到床邊看病人", "fc-name")}
+${link("phone", box(380, 122, 440, 64, "plain") + t(380, 146, "電話中先問護理師", "fc-name") + t(380, 168, "生命徵象、意識狀態、今晚是否給過 PRN、居家安眠藥", "fc-small fc-quiet"), "跳到：電話中先問護理師")}
+${link("red-flags", box(380, 204, 240, 48, "accent") + t(380, 232, "到床邊看病人", "fc-name"), "跳到：床邊排除紅旗")}
 <text class="fc-small fc-quiet" x="390" y="276">紅旗分流</text>
-${flag(92, "譫妄", "找原因", "不給 BZD")}
-${flag(236, "戒斷", "CIWA-Ar 評估", "給 BZD")}
-${flag(380, "無紅旗", "單純失眠", "往下處理", "plain")}
-${flag(524, "次發原因", "疼痛、喘、尿滯留", "處理原因")}
-${flag(668, "漏開居家藥", "補回原藥", "與原劑量")}
-${box(380, 404, 380, 48, "plain")}${t(380, 432, "非藥物處置：調暗燈光、減少干擾、耳塞眼罩")}
+${flag(92, "譫妄", "找原因", "不給 BZD", "delirium")}
+${flag(236, "戒斷", "CIWA-Ar 評估", "給 BZD", "withdrawal")}
+${flag(380, "無紅旗", "單純失眠", "往下處理", "non-drug", "plain")}
+${flag(524, "次發原因", "疼痛、喘、尿滯留", "處理原因", "red-flags")}
+${flag(668, "漏開居家藥", "補回原藥", "與原劑量", "bzd-withdrawal")}
+${link("non-drug", box(380, 404, 380, 48, "plain") + t(380, 432, "非藥物處置：調暗燈光、減少干擾、耳塞眼罩"), "跳到：非藥物處置")}
 <text class="fc-small fc-quiet" x="390" y="468">依風險選藥</text>
-${box(250, 496, 240, 72, "plain")}${t(250, 520, "一般成人、低風險", "fc-name")}${t(250, 540, "入睡困難：Zolpidem", "fc-small")}${t(250, 556, "易醒：Zopiclone、Eszopiclone", "fc-small")}
-${box(510, 496, 240, 72, "plain")}${t(510, 520, "高風險：≥65 歲、譫妄、OSA", "fc-name")}${t(510, 540, "Trazodone 25–50 mg", "fc-small")}${t(510, 556, "避免 BZD、Z-drug", "fc-small")}
-${box(380, 612, 300, 48, "plain")}${t(380, 640, "寫醫囑、病歷、交班", "fc-name")}
+${link("tier1", box(250, 496, 240, 72, "plain") + t(250, 520, "一般成人、低風險", "fc-name") + t(250, 540, "入睡困難：Zolpidem", "fc-small") + t(250, 556, "易醒：Zopiclone、Eszopiclone", "fc-small"), "跳到：第一層低風險用藥")}
+${link("tier2", box(510, 496, 240, 72, "plain") + t(510, 520, "高風險：≥65 歲、譫妄、OSA", "fc-name") + t(510, 540, "Trazodone 25–50 mg", "fc-small") + t(510, 556, "避免 BZD、Z-drug", "fc-small"), "跳到：第二層高風險用藥")}
+${link("orders", box(380, 612, 300, 48, "plain") + t(380, 640, "寫醫囑、病歷、交班", "fc-name"), "跳到：醫囑、病歷、交班範本")}
 </svg>
-<figcaption>值班流程：看病人 → 紅旗分流 → 選藥 → 交班。橘框為四類紅旗，任一成立就不是單純失眠。</figcaption>
+<figcaption>值班流程：看病人 → 紅旗分流 → 選藥 → 交班。橘框為四類紅旗，任一成立就不是單純失眠。<strong>點方框可以跳到對應章節。</strong></figcaption>
 </figure>`;
 }
 
@@ -182,6 +190,9 @@ const tocHtml = toc.map(c =>
   (c.sub.length ? `<ul>${c.sub.map(s => `<li><a href="#${s.id}">${inline(s.text)}</a></li>`).join("")}</ul>` : "") +
   `</li>`).join("");
 
+const read = f => fs.readFileSync(path.join(root, f));
+const assetVer = crypto.createHash("sha1").update(read("style.css")).update(read("calc.js")).digest("hex").slice(0, 8);
+
 const html = `<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -190,8 +201,11 @@ const html = `<!DOCTYPE html>
 <title>值班失眠處置｜實習醫學生講義</title>
 <meta name="description" content="值班時病人睡不著怎麼辦？從排除譫妄、戒斷與次發原因，到依睡眠型態與風險選擇助眠藥，附國際指引出處與案例練習。">
 <meta name="theme-color" content="#2f5d8a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%99%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="值班失眠">
+<link rel="stylesheet" href="style.css?v=${assetVer}">
 </head>
 <body>
 <a class="skip" href="#main">跳到主要內容</a>
@@ -200,6 +214,7 @@ const html = `<!DOCTYPE html>
     <p class="kicker">學習資源・值班常見主訴</p>
     <h1>${esc(title)}</h1>
     <p class="byline">${esc(byline)}</p>
+    <p class="quick">量表計算器：<a href="#calc-4at">4AT（譫妄）</a><a href="#calc-pawss">PAWSS（戒斷風險）</a><a href="#calc-ciwa">CIWA-Ar（戒斷嚴重度）</a></p>
     <p class="legend"><span class="tag">指引出處</span> 有國際指引根據　<span class="tag tag-exp">臨床經驗</span> 沒有直接證據，屬臨床經驗</p>
   </div>
 </header>
@@ -236,10 +251,44 @@ ${body}
   if (window.matchMedia('(max-width: 960px)').matches) tocBox.removeAttribute('open');
   links.forEach(function(a){ a.addEventListener('click', function(){ if (window.matchMedia('(max-width: 960px)').matches) tocBox.removeAttribute('open'); }); });
 })();
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js'); });
+}
 </script>
+<script src="calc.js?v=${assetVer}"></script>
 </body>
 </html>
 `;
 
 fs.writeFileSync(path.join(root, "index.html"), html);
+
+// service worker: cache name changes whenever any shipped file changes
+const shell = ["./", "index.html", `style.css?v=${assetVer}`, `calc.js?v=${assetVer}`, "manifest.webmanifest", "icon.svg", "icon-180.png", "icon-192.png", "icon-512.png"];
+const swVer = crypto.createHash("sha1").update(html).update(read("style.css")).update(read("calc.js")).digest("hex").slice(0, 10);
+fs.writeFileSync(path.join(root, "sw.js"), `// generated by tools/build.js
+const CACHE = "insomnia-oncall-${swVer}";
+const SHELL = ${JSON.stringify(shell)};
+self.addEventListener("install", e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+});
+self.addEventListener("activate", e => {
+  e.waitUntil(caches.keys()
+    .then(keys => Promise.all(keys.filter(k => k.startsWith("insomnia-oncall-") && k !== CACHE).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+self.addEventListener("fetch", e => {
+  const req = e.request;
+  if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
+  if (req.mode === "navigate") {
+    // network first, so a new version shows up as soon as there is signal
+    e.respondWith(fetch(req).then(res => {
+      const copy = res.clone();
+      caches.open(CACHE).then(c => c.put("index.html", copy));
+      return res;
+    }).catch(() => caches.match("index.html")));
+    return;
+  }
+  e.respondWith(caches.match(req).then(hit => hit || fetch(req)));
+});
+`);
 console.log("index.html written,", html.length, "bytes;", toc.length, "chapters");
