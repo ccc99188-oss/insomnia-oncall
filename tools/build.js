@@ -304,6 +304,9 @@ pageMd = foldAfter(pageMd, "### 失眠治療主指引", "展開 {n} 份失眠治
 pageMd = foldAfter(pageMd, "### 值班情境搭配的指引", "展開 {n} 份值班情境指引的重點");
 pageMd = foldAfter(pageMd, "## 參考文獻", "展開 {n} 筆參考文獻");
 pageMd = foldSection(pageMd, "### 三個矛盾（教學討論用）", "展開三個矛盾與討論題");
+pageMd = foldSection(pageMd, "### 酒精戒斷", "展開酒精戒斷：先問清楚、PAWSS、CIWA-Ar、處置與用藥");
+pageMd = foldSection(pageMd, "### BZD 與 Z-drug 戒斷", "展開漏開居家 BZD 怎麼補、出現戒斷怎麼辦");
+pageMd = foldSection(pageMd, "### Opioid 與尼古丁", "展開 opioid（COWS）與尼古丁戒斷");
 const body = render(pageMd);
 
 const tocHtml = toc.map(c =>
