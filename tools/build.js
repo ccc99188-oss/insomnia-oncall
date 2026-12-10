@@ -182,40 +182,79 @@ function drugSearch() {
 }
 
 // ---------- flowchart (same layout as the handout's drawing) ----------
+// One source for both drawings: the wide SVG (tablet/desktop) and the vertical list (phones).
+const FLOW = {
+  title: "先看病人：排除四類紅旗後才是單純失眠",
+  call: "護理師來電：病人睡不著",
+  phone: { name: "電話中先問護理師", sub: "生命徵象、意識狀態、今晚是否給過 PRN、居家安眠藥", href: "phone" },
+  bedside: { name: "到床邊看病人", sub: "排除四類紅旗", href: "red-flags" },
+  flags: [
+    { name: "譫妄", a: "找原因", b: "不給 BZD", href: "delirium" },
+    { name: "戒斷", a: "CIWA-Ar 評估", b: "給 BZD", href: "withdrawal" },
+    { name: "次發原因", a: "疼痛、喘、尿滯留", b: "處理原因", href: "red-flags" },
+    { name: "漏開居家藥", a: "補回原藥", b: "與原劑量", href: "bzd-withdrawal" },
+  ],
+  clear: { name: "無紅旗", a: "單純失眠", b: "往下處理", href: "non-drug" },
+  nondrug: { name: "非藥物處置", sub: "調暗燈光、減少干擾、耳塞眼罩", href: "non-drug" },
+  tiers: [
+    { name: "一般成人、低風險", a: "入睡困難：Zolpidem", b: "易醒：Zopiclone、Eszopiclone", href: "tier1" },
+    { name: "高風險：≥65 歲、譫妄、OSA", a: "Trazodone 25–50 mg", b: "避免 BZD、Z-drug", href: "tier2" },
+  ],
+  write: { name: "寫醫囑、病歷、交班", href: "orders" },
+};
+
 function flowchart() {
+  const F = FLOW;
   const box = (cx, y, w, h, k) =>
     `<rect class="fc-box ${k}" x="${cx - w / 2}" y="${y}" width="${w}" height="${h}" rx="8"/>`;
   const t = (x, y, s, cls = "") => `<text class="${cls}" x="${x}" y="${y}" text-anchor="middle">${s}</text>`;
   const arrow = d => `<path d="${d}" marker-end="url(#fc-arrow)"/>`;
   const plain = d => `<path d="${d}"/>`;
   const link = (href, inner, label) => `<a class="fc-link" href="#${href}" aria-label="${label}"><title>${label}</title>${inner}</a>`;
-  const flag = (cx, name, a, b, href, k = "warn") =>
-    link(href, box(cx, 308, 128, 72, k) + t(cx, 332, name, "fc-name") + t(cx, 352, a, "fc-small") + t(cx, 368, b, "fc-small"), `跳到：${name}`);
-  return `<figure class="flow">
-<svg viewBox="0 0 760 684" role="img" aria-label="值班流程：先看病人，排除四類紅旗後才是單純失眠">
+  const flag = (cx, f, k = "warn") =>
+    link(f.href, box(cx, 308, 128, 72, k) + t(cx, 332, f.name, "fc-name") + t(cx, 352, f.a, "fc-small") + t(cx, 368, f.b, "fc-small"), `跳到：${f.name}`);
+  // wide layout: the "no red flag" box sits in the middle of the five
+  const row = [F.flags[0], F.flags[1], null, F.flags[2], F.flags[3]];
+  const xs = [92, 236, 380, 524, 668];
+  const svg = `<svg class="flow-wide" viewBox="0 0 760 684" role="img" aria-label="值班流程：${F.title}">
 <defs><marker id="fc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fc-head"/></marker></defs>
-<text class="fc-title" x="24" y="34">先看病人：排除四類紅旗後才是單純失眠</text>
+<text class="fc-title" x="24" y="34">${F.title}</text>
 <g class="fc-lines">
 ${arrow("M380 104V122")}${arrow("M380 186V204")}${plain("M380 252V284")}${plain("M92 284H668")}
-${arrow("M92 284V308")}${arrow("M236 284V308")}${arrow("M380 284V308")}${arrow("M524 284V308")}${arrow("M668 284V308")}
+${xs.map(x => arrow(`M${x} 284V308`)).join("")}
 ${arrow("M380 380V404")}${plain("M380 452V474")}${plain("M250 474H510")}${arrow("M250 474V496")}${arrow("M510 474V496")}
 ${plain("M250 568V590H510")}${plain("M510 568V590")}${arrow("M380 590V612")}
 </g>
-${box(380, 56, 300, 48, "plain")}${t(380, 84, "護理師來電：病人睡不著")}
-${link("phone", box(380, 122, 440, 64, "plain") + t(380, 146, "電話中先問護理師", "fc-name") + t(380, 168, "生命徵象、意識狀態、今晚是否給過 PRN、居家安眠藥", "fc-small fc-quiet"), "跳到：電話中先問護理師")}
-${link("red-flags", box(380, 204, 240, 48, "accent") + t(380, 232, "到床邊看病人", "fc-name"), "跳到：床邊排除紅旗")}
+${box(380, 56, 300, 48, "plain")}${t(380, 84, F.call)}
+${link(F.phone.href, box(380, 122, 440, 64, "plain") + t(380, 146, F.phone.name, "fc-name") + t(380, 168, F.phone.sub, "fc-small fc-quiet"), `跳到：${F.phone.name}`)}
+${link(F.bedside.href, box(380, 204, 240, 48, "accent") + t(380, 232, F.bedside.name, "fc-name"), "跳到：床邊排除紅旗")}
 <text class="fc-small fc-quiet" x="390" y="276">紅旗分流</text>
-${flag(92, "譫妄", "找原因", "不給 BZD", "delirium")}
-${flag(236, "戒斷", "CIWA-Ar 評估", "給 BZD", "withdrawal")}
-${flag(380, "無紅旗", "單純失眠", "往下處理", "non-drug", "plain")}
-${flag(524, "次發原因", "疼痛、喘、尿滯留", "處理原因", "red-flags")}
-${flag(668, "漏開居家藥", "補回原藥", "與原劑量", "bzd-withdrawal")}
-${link("non-drug", box(380, 404, 380, 48, "plain") + t(380, 432, "非藥物處置：調暗燈光、減少干擾、耳塞眼罩"), "跳到：非藥物處置")}
+${row.map((f, i) => f ? flag(xs[i], f) : flag(xs[i], F.clear, "plain")).join("\n")}
+${link(F.nondrug.href, box(380, 404, 380, 48, "plain") + t(380, 432, `${F.nondrug.name}：${F.nondrug.sub}`), `跳到：${F.nondrug.name}`)}
 <text class="fc-small fc-quiet" x="390" y="468">依風險選藥</text>
-${link("tier1", box(250, 496, 240, 72, "plain") + t(250, 520, "一般成人、低風險", "fc-name") + t(250, 540, "入睡困難：Zolpidem", "fc-small") + t(250, 556, "易醒：Zopiclone、Eszopiclone", "fc-small"), "跳到：第一層低風險用藥")}
-${link("tier2", box(510, 496, 240, 72, "plain") + t(510, 520, "高風險：≥65 歲、譫妄、OSA", "fc-name") + t(510, 540, "Trazodone 25–50 mg", "fc-small") + t(510, 556, "避免 BZD、Z-drug", "fc-small"), "跳到：第二層高風險用藥")}
-${link("orders", box(380, 612, 300, 48, "plain") + t(380, 640, "寫醫囑、病歷、交班", "fc-name"), "跳到：醫囑、病歷、交班範本")}
-</svg>
+${F.tiers.map((r, i) => { const x = [250, 510][i]; return link(r.href, box(x, 496, 240, 72, "plain") + t(x, 520, r.name, "fc-name") + t(x, 540, r.a, "fc-small") + t(x, 556, r.b, "fc-small"), `跳到：${r.name}`); }).join("\n")}
+${link(F.write.href, box(380, 612, 300, 48, "plain") + t(380, 640, F.write.name, "fc-name"), `跳到：${F.write.name}`)}
+</svg>`;
+
+  // phone layout: one column, same text, every box is a full-width link
+  const step = (o, cls = "") => `<a class="vf-box ${cls}" href="#${o.href}"><b>${o.name}</b>${o.sub ? `<span>${o.sub}</span>` : ""}<i aria-hidden="true">›</i></a>`;
+  const card = (o, cls) => `<a class="vf-box ${cls}" href="#${o.href}"><b>${o.name}</b><span>${o.a}；${o.b}</span><i aria-hidden="true">›</i></a>`;
+  const vflow = `<div class="flow-tall" role="list" aria-label="值班流程（直式）">
+<p class="vf-title">${F.title}</p>
+<div class="vf-step" role="listitem"><div class="vf-box vf-start"><b>${F.call}</b></div></div>
+<div class="vf-step" role="listitem">${step(F.phone)}</div>
+<div class="vf-step" role="listitem">${step(F.bedside, "vf-accent")}</div>
+<div class="vf-step vf-branch" role="listitem"><p class="vf-label">紅旗：任一成立就不是單純失眠</p>
+<div class="vf-flags">${F.flags.map(f => card(f, "vf-warn")).join("")}</div></div>
+<div class="vf-step" role="listitem"><p class="vf-label">都沒有 → ${F.clear.a}</p>${step(F.nondrug)}</div>
+<div class="vf-step vf-branch" role="listitem"><p class="vf-label">依風險選藥</p>
+<div class="vf-tiers">${F.tiers.map(r => card(r, "")).join("")}</div></div>
+<div class="vf-step" role="listitem">${step(F.write, "vf-end")}</div>
+</div>`;
+
+  return `<figure class="flow">
+${svg}
+${vflow}
 <figcaption>值班流程：看病人 → 紅旗分流 → 選藥 → 交班。橘框為四類紅旗，任一成立就不是單純失眠。<strong>點方框可以跳到對應章節。</strong></figcaption>
 </figure>`;
 }

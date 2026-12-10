@@ -538,3 +538,39 @@ details.fold > ul { margin: 8px 0; padding: 0 14px 4px 2.2em; font-size: .93rem;
   .table-wrap td:first-child { padding: 6px 0 3px; }
 }
 details.fold > p { margin: 10px 14px; font-size: .95rem; }
+
+/* ---------- vertical flowchart for phones ---------- */
+.flow-tall { display: none; }
+@media screen and (max-width: 600px) {
+  .flow .flow-wide { display: none; }
+  .flow-tall { display: block; }
+}
+.vf-title { font-weight: 700; margin: 4px 0 10px; }
+.vf-step { position: relative; padding-top: 22px; }
+.vf-step:first-of-type { padding-top: 0; }
+/* connector arrow between steps */
+.vf-step + .vf-step::before {
+  content: ""; position: absolute; left: 50%; top: 2px; height: 14px; border-left: 2px solid var(--muted); transform: translateX(-1px);
+}
+.vf-step + .vf-step::after {
+  content: ""; position: absolute; left: 50%; top: 13px; width: 8px; height: 8px; transform: translateX(-5px) rotate(45deg);
+  border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+}
+.vf-box {
+  display: grid; grid-template-columns: 1fr auto; column-gap: 8px; align-items: center;
+  border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface);
+  padding: 10px 12px; text-decoration: none; color: var(--text); line-height: 1.45;
+}
+.vf-box b { grid-column: 1; font-size: 1rem; }
+.vf-box span { grid-column: 1; font-size: .88rem; color: var(--muted); }
+.vf-box i { grid-column: 2; grid-row: 1 / span 2; font-style: normal; font-size: 1.4rem; color: var(--accent); line-height: 1; }
+a.vf-box:active { transform: scale(.99); }
+.vf-start { text-align: center; grid-template-columns: 1fr; background: var(--bg); }
+.vf-accent { border: 2px solid var(--accent); background: var(--accent-soft); }
+.vf-end { border-color: var(--accent); }
+.vf-label { margin: 0 0 6px; font-size: .85rem; font-weight: 700; color: var(--muted); text-align: center; }
+.vf-flags { display: grid; gap: 8px; }
+.vf-warn { border: 2px solid var(--warn); background: var(--warn-soft); }
+.vf-warn b { color: var(--warn); }
+.vf-tiers { display: grid; gap: 8px; }
+.vf-tiers .vf-box span { color: var(--text); }
