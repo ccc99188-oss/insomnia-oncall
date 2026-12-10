@@ -537,3 +537,4 @@ details.fold > ul { margin: 8px 0; padding: 0 14px 4px 2.2em; font-size: .93rem;
   .table-wrap td:not(:first-child)::before { margin: 0; padding-top: 2px; font-size: .74rem; line-height: 1.35; }
   .table-wrap td:first-child { padding: 6px 0 3px; }
 }
+details.fold > p { margin: 10px 14px; font-size: .95rem; }

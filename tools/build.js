@@ -239,7 +239,21 @@ function foldAfter(src, heading, label) {
   lines.splice(a, 0, `<details class="fold">`, `<summary>${label.replace("{n}", n)}</summary>`, "");
   return lines.join("\n");
 }
+// fold everything under a heading up to the next heading of the same or higher level
+function foldSection(src, heading, label) {
+  const lines = src.split("\n");
+  const h = lines.findIndex(l => l.startsWith(heading));
+  if (h < 0) throw new Error("fold: heading not found: " + heading);
+  const level = heading.match(/^#+/)[0].length;
+  let b = h + 1;
+  while (b < lines.length && !(/^#+ /.test(lines[b]) && lines[b].match(/^#+/)[0].length <= level)) b++;
+  while (b > h + 1 && !lines[b - 1].trim()) b--;
+  lines.splice(b, 0, "", "</details>");
+  lines.splice(h + 1, 0, "", `<details class="fold">`, `<summary>${label}</summary>`);
+  return lines.join("\n");
+}
 let pageMd = md.split("\n").slice(3).join("\n");
+pageMd = foldSection(pageMd, "## 延伸：助眠藥有效，卻減不下來時", "展開干擾睡眠的八大因素與衛教連結");
 pageMd = foldAfter(pageMd, "### 為什麼值班醫師一定要會", "展開：盛行率、後果與 hypoactive 型（{n} 點）");
 pageMd = foldAfter(pageMd, "**4AT 四個項目**", "展開 4AT 各項評分說明（計算器內也有）");
 pageMd = foldAfter(pageMd, "**Antipsychotic 處理的是躁動帶來的安全問題", "展開各指引與臨床試驗的立場（{n} 項）");
