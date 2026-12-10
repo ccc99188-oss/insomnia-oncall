@@ -1,4 +1,4 @@
-// Interactive cases and drug search. Nothing is stored or sent anywhere.
+// Interactive cases and drug search. Nothing is sent anywhere; solved cases are remembered on this device only.
 (function () {
   var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
 
@@ -25,29 +25,90 @@
 
   // ---------- cases ----------
   var VERDICT = { "true": "✓ 最佳處置：", "partial": "△ 可以，但不是最佳：", "false": "✗ 不建議：" };
+  // one case at a time; which cases are solved is kept on this device only (localStorage)
+  var wrap = document.querySelector("[data-cases]");
   var cases = document.querySelectorAll("[data-case]");
   var progress = document.querySelector(".case-progress b");
+  var KEY = "insomnia-oncall:cases";
+  var state = { solved: [], cur: 0 };
+  try { var saved = JSON.parse(localStorage.getItem(KEY)); if (saved && saved.solved) state = saved; } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
   function updateProgress() {
     if (progress) progress.textContent = document.querySelectorAll("[data-case].solved").length;
+    each(document.querySelectorAll(".case-dots button"), function (d, i) {
+      d.classList.toggle("done", cases[i].classList.contains("solved"));
+    });
   }
-  each(cases, function (c) {
+  function choose(c, btn) {
+    var ok = btn.getAttribute("data-ok");
+    var fb = btn.parentNode.querySelector(".case-fb");
+    btn.classList.add("chosen", "ok-" + ok);
+    btn.setAttribute("aria-pressed", "true");
+    fb.querySelector(".case-verdict").textContent = VERDICT[ok];
+    fb.className = "case-fb fb-" + ok;
+    fb.hidden = false;
+    if (ok === "true") {
+      c.classList.add("solved");
+      c.querySelector("details.answer").open = true;
+    }
+  }
+  function go(i, scroll) {
+    if (!wrap) return;
+    i = Math.max(0, Math.min(cases.length - 1, i));
+    state.cur = i; save();
+    each(cases, function (c, k) { c.classList.toggle("current", k === i); });
+    each(document.querySelectorAll(".case-dots button"), function (d, k) {
+      d.classList.toggle("on", k === i); d.setAttribute("aria-selected", k === i ? "true" : "false");
+    });
+    wrap.querySelector(".case-pos").textContent = (i + 1) + " / " + cases.length;
+    wrap.querySelector('[data-step="-1"]').disabled = i === 0;
+    wrap.querySelector('[data-step="1"]').disabled = i === cases.length - 1;
+    if (scroll) wrap.scrollIntoView({ block: "start" });
+  }
+
+  each(cases, function (c, k) {
     each(c.querySelectorAll(".case-opt"), function (btn) {
       btn.addEventListener("click", function () {
-        var ok = btn.getAttribute("data-ok");
-        var fb = btn.parentNode.querySelector(".case-fb");
-        btn.classList.add("chosen", "ok-" + ok);
-        btn.setAttribute("aria-pressed", "true");
-        fb.querySelector(".case-verdict").textContent = VERDICT[ok];
-        fb.className = "case-fb fb-" + ok;
-        fb.hidden = false;
-        if (ok === "true") {
-          c.classList.add("solved");
-          c.querySelector("details.answer").open = true;
-          updateProgress();
-        }
+        choose(c, btn);
+        if (btn.getAttribute("data-ok") === "true" && state.solved.indexOf(k) < 0) { state.solved.push(k); save(); }
+        updateProgress();
       });
     });
+    if (state.solved.indexOf(k) >= 0) choose(c, c.querySelector('.case-opt[data-ok="true"]'));
   });
+
+  if (wrap) {
+    wrap.classList.add("paged");
+    each(wrap.querySelectorAll("[data-go]"), function (d) {
+      d.addEventListener("click", function () { go(+d.getAttribute("data-go"), false); });
+    });
+    each(wrap.querySelectorAll("[data-step]"), function (b) {
+      b.addEventListener("click", function () { go(state.cur + +b.getAttribute("data-step"), true); });
+    });
+    wrap.querySelector(".case-reset").addEventListener("click", function () {
+      state = { solved: [], cur: 0 }; save();
+      each(cases, function (c) {
+        c.classList.remove("solved");
+        c.querySelector("details.answer").open = false;
+        each(c.querySelectorAll(".case-opt"), function (b) { b.className = "case-opt"; b.removeAttribute("aria-pressed"); });
+        each(c.querySelectorAll(".case-fb"), function (f) { f.hidden = true; });
+      });
+      updateProgress(); go(0, true);
+    });
+    // TOC links like #case-5 switch to that case
+    var fromHash = function () {
+      var m = location.hash.match(/^#case-(\d+)$/);
+      if (m) { go(+m[1] - 1, false); document.getElementById("case-" + m[1]).scrollIntoView(); }
+    };
+    window.addEventListener("hashchange", fromHash);
+    go(state.cur || 0, false);
+    fromHash();
+    // printing shows every case
+    window.addEventListener("beforeprint", function () { wrap.classList.remove("paged"); });
+    window.addEventListener("afterprint", function () { wrap.classList.add("paged"); });
+  }
+  updateProgress();
 
   // ---------- drug search ----------
   var box = document.getElementById("drug-search");

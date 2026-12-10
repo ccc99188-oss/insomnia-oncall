@@ -63,7 +63,9 @@ function renderTable(rows) {
   const head = cells(rows[0]);
   const body = rows.slice(2).map(cells);
   let h = `<div class="table-wrap"><table><thead><tr>${head.map(c => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>`;
-  for (const r of body) h += `<tr>${r.map(c => `<td>${inline(c)}</td>`).join("")}</tr>`;
+  // data-label lets phones show each row as a card ("欄位：內容")
+  const label = i => esc(head[i].replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\*\*/g, ""));
+  for (const r of body) h += `<tr>${r.map((c, i) => `<td data-label="${label(i)}"${c === "—" || !c ? " data-empty" : ""}><span class="cell">${inline(c)}</span></td>`).join("")}</tr>`;
   return h + "</tbody></table></div>";
 }
 
@@ -147,7 +149,9 @@ function render(src) {
 function renderCases() {
   const cases = require("../content/cases.js");
   const letters = "ABCDEFG";
-  let h = `<p class="case-progress" aria-live="polite">已答對 <b>0</b> / ${cases.length} 題</p>`;
+  let h = `<div class="cases" data-cases>
+<div class="case-top"><p class="case-progress" aria-live="polite">已答對 <b>0</b> / ${cases.length} 題</p>
+<div class="case-dots" role="tablist" aria-label="選擇案例">${cases.map((c, n) => `<button type="button" role="tab" data-go="${n}" aria-label="案例 ${n + 1}">${n + 1}</button>`).join("")}</div></div>`;
   cases.forEach((c, n) => {
     const id = `case-${n + 1}`;
     const title = `案例 ${n + 1}：${c.title}`;
@@ -162,6 +166,9 @@ function renderCases() {
 <details class="answer"><summary>完整解說：${inline(c.answer)}</summary>${c.explain.map(p => `<p>${inline(p)}</p>`).join("")}</details>
 </article>`;
   });
+  h += `<div class="case-nav"><button type="button" data-step="-1">‹ 上一題</button><span class="case-pos"></span><button type="button" data-step="1">下一題 ›</button></div>
+<p class="case-reset-row"><button type="button" class="case-reset">清除作答紀錄</button></p>
+</div>`;
   return h;
 }
 
@@ -224,7 +231,7 @@ function foldAfter(src, heading, label) {
   let a = h + 1;
   while (a < lines.length && !lines[a].trim()) a++;
   const isTable = lines[a].startsWith("|");
-  const re = isTable ? /^\|/ : /^\d+\. /;
+  const re = isTable ? /^\|/ : /^(\s*[-*]|\s*\d+\.) /;
   let b = a;
   while (b < lines.length && re.test(lines[b])) b++;
   const n = isTable ? b - a - 2 : b - a;
@@ -233,6 +240,10 @@ function foldAfter(src, heading, label) {
   return lines.join("\n");
 }
 let pageMd = md.split("\n").slice(3).join("\n");
+pageMd = foldAfter(pageMd, "### 為什麼值班醫師一定要會", "展開：盛行率、後果與 hypoactive 型（{n} 點）");
+pageMd = foldAfter(pageMd, "**4AT 四個項目**", "展開 4AT 各項評分說明（計算器內也有）");
+pageMd = foldAfter(pageMd, "**Antipsychotic 處理的是躁動帶來的安全問題", "展開各指引與臨床試驗的立場（{n} 項）");
+pageMd = foldAfter(pageMd, "### 常見戒斷物質與時間", "展開 {n} 種物質的戒斷時間與表現");
 pageMd = foldAfter(pageMd, "### 失眠治療主指引", "展開 {n} 份失眠治療指引的重點");
 pageMd = foldAfter(pageMd, "### 值班情境搭配的指引", "展開 {n} 份值班情境指引的重點");
 pageMd = foldAfter(pageMd, "## 參考文獻", "展開 {n} 筆參考文獻");
@@ -282,7 +293,7 @@ const html = `<!DOCTYPE html>
   </div>
 </header>
 <div class="layout">
-  <nav class="toc" aria-label="目錄">
+  <nav class="toc" id="toc" aria-label="目錄">
     <details open>
       <summary>目錄</summary>
       <ol>${tocHtml}</ol>
@@ -297,6 +308,20 @@ ${body}
   <p>最後更新 2026-12-10 ・ <a href="https://ccc99188-oss.github.io/">回到林俊言醫師作品集</a></p>
 </footer>
 <button class="to-top" type="button" aria-label="回到頁首" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<div class="sheet-backdrop" aria-hidden="true"></div>
+<div class="sheet calc-sheet" id="calc-sheet" role="dialog" aria-label="量表計算器">
+  <p class="sheet-title">量表計算器</p>
+  <a href="#calc-4at"><b>4AT</b><span>譫妄快速篩檢・4 題</span></a>
+  <a href="#calc-pawss"><b>PAWSS</b><span>嚴重酒精戒斷風險・入院時</span></a>
+  <a href="#calc-ciwa"><b>CIWA-Ar</b><span>酒精戒斷嚴重度・給藥後重評</span></a>
+</div>
+<nav class="tabbar" aria-label="快速工具">
+  <button type="button" data-sheet="toc" aria-expanded="false" aria-controls="toc"><span class="ti">☰</span>目錄</button>
+  <a href="#drug-search"><span class="ti">⌕</span>查藥</a>
+  <button type="button" data-sheet="calc" aria-expanded="false" aria-controls="calc-sheet"><span class="ti">±</span>量表</button>
+  <a href="pocket.html"><span class="ti">▤</span>口袋卡</a>
+  <button type="button" data-top><span class="ti">↑</span>頂端</button>
+</nav>
 <script>
 (function(){
   var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
@@ -310,11 +335,22 @@ ${body}
     document.querySelector('.to-top').classList.toggle('show', window.scrollY > 600);
   }
   window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
-  var tocBox = document.querySelector('.toc details');
-  var narrow = window.matchMedia('(max-width: 960px)');
-  if (narrow.matches) tocBox.removeAttribute('open');
-  if (narrow.addEventListener) narrow.addEventListener('change', function(e){ if (e.matches) tocBox.removeAttribute('open'); else tocBox.setAttribute('open', ''); });
-  links.forEach(function(a){ a.addEventListener('click', function(){ if (window.matchMedia('(max-width: 960px)').matches) tocBox.removeAttribute('open'); }); });
+  // phones: the TOC and the scale list are sheets opened from the bottom tab bar
+  var body = document.body;
+  function closeSheets(){ body.classList.remove('sheet-toc', 'sheet-calc'); each('.tabbar [aria-expanded]', function(b){ b.setAttribute('aria-expanded', 'false'); }); }
+  function each(sel, fn){ Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+  function toggle(name, btn){
+    var on = !body.classList.contains('sheet-' + name);
+    closeSheets();
+    if (on) {
+      body.classList.add('sheet-' + name); btn.setAttribute('aria-expanded', 'true');
+      if (name === 'toc') { var act = document.querySelector('.toc a.active'); if (act) act.scrollIntoView({block: 'center'}); }
+    }
+  }
+  each('.tabbar [data-sheet]', function(b){ b.addEventListener('click', function(){ toggle(b.getAttribute('data-sheet'), b); }); });
+  each('.tabbar a, .sheet a, .toc a, .sheet-backdrop', function(el){ el.addEventListener('click', closeSheets); });
+  document.querySelector('.tabbar [data-top]').addEventListener('click', function(){ closeSheets(); window.scrollTo({top: 0, behavior: 'smooth'}); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeSheets(); });
 })();
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js'); });
