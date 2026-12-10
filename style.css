@@ -574,3 +574,22 @@ a.vf-box:active { transform: scale(.99); }
 .vf-warn b { color: var(--warn); }
 .vf-tiers { display: grid; gap: 8px; }
 .vf-tiers .vf-box span { color: var(--text); }
+
+/* ---------- delirium: action card and "don't" box ---------- */
+.action-card {
+  border: 2px solid var(--accent); background: var(--accent-soft); border-radius: 12px;
+  padding: 4px 16px 6px; margin: 14px 0 18px;
+}
+.action-card > p:first-child { margin: 10px 0 4px; color: var(--accent); }
+.action-card ol { margin: 6px 0 8px; padding-left: 1.4em; }
+.action-card li { margin: 6px 0; }
+.action-card li a { white-space: nowrap; font-weight: 700; text-decoration: none; }
+.dont-box {
+  border: 2px solid var(--warn); background: var(--warn-soft); border-radius: 12px; padding: 2px 14px; margin: 8px 0 18px;
+}
+.dont-box ul { margin: 10px 0; padding-left: 1.3em; }
+.dont-box li { margin: 6px 0; }
+.dont-box li strong:first-child { color: var(--warn); }
+.dont-box { --danger: #b3261e; border-color: var(--danger); background: #fdecea; }
+.dont-box li strong:first-child { color: var(--danger); }
+@media (prefers-color-scheme: dark) { .dont-box { --danger: #f28b82; background: #3a1f1e; } }

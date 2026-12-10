@@ -90,7 +90,7 @@ function render(src) {
       out += `<pre><code>${esc(buf.join("\n"))}</code></pre>`;
       continue;
     }
-    if (/^<\/?(details|summary)/.test(line)) {
+    if (/^<\/?(details|summary|div)/.test(line)) {
       out += line.replace(/<summary>(.*)<\/summary>/, (m, t) => `<summary>${inline(t)}</summary>`);
       i++;
       continue;
@@ -138,7 +138,7 @@ function render(src) {
       continue;
     }
     const buf = [];
-    while (i < lines.length && lines[i].trim() && !/^(#|\||>|```|\s*([-*]|\d+\.) |<\/?(details|summary)|\{\{)/.test(lines[i])) buf.push(lines[i++]);
+    while (i < lines.length && lines[i].trim() && !/^(#|\||>|```|\s*([-*]|\d+\.) |<\/?(details|summary|div)|\{\{)/.test(lines[i])) buf.push(lines[i++]);
     out += `<p>${inline(buf.join(" "))}</p>`;
   }
   if (sectionOpen) out += "</section>";
@@ -298,7 +298,6 @@ pageMd = foldSection(pageMd, "## 戒斷（withdrawal）", "展開戒斷：酒精
 pageMd = foldSection(pageMd, "## 案例練習", "展開 7 題互動案例（作答紀錄會保留）");
 pageMd = foldSection(pageMd, "## 延伸：助眠藥有效，卻減不下來時", "展開干擾睡眠的八大因素與衛教連結");
 pageMd = foldAfter(pageMd, "### 為什麼值班醫師一定要會", "展開：盛行率、後果與 hypoactive 型（{n} 點）");
-pageMd = foldAfter(pageMd, "**4AT 四個項目**", "展開 4AT 各項評分說明（計算器內也有）");
 pageMd = foldAfter(pageMd, "**Antipsychotic 處理的是躁動帶來的安全問題", "展開各指引與臨床試驗的立場（{n} 項）");
 pageMd = foldAfter(pageMd, "### 常見戒斷物質與時間", "展開 {n} 種物質的戒斷時間與表現");
 pageMd = foldAfter(pageMd, "### 失眠治療主指引", "展開 {n} 份失眠治療指引的重點");

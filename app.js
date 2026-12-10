@@ -180,7 +180,7 @@
       index.push({ el: tr, kind: "row", ths: ths, head: h, text: tr.textContent.toLowerCase() });
     });
   });
-  each(document.querySelectorAll("main .chapter li, main .chapter > p"), function (el) {
+  each(document.querySelectorAll("main .chapter li, main .chapter p"), function (el) {
     if (el.textContent.indexOf("台中榮總品項") < 0 || el.closest("table")) return;
     if (!el.id) el.id = "dtxt-" + index.length;
     index.push({ el: el, kind: "text", head: headingFor(el), text: el.textContent.toLowerCase() });

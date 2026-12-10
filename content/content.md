@@ -151,6 +151,16 @@
 
 譫妄是急性、病程起伏的注意力與意識障礙，屬於醫療急症，不是精神科問題。值班時它最常被當成「睡不著」或「躁動」來處理。處理順序是：辨認 → 找原因 → 非藥物處置 → 只有在危及安全時才短期、低劑量使用 antipsychotic；除了戒斷，不用 BZD [NICE CG103]。
 
+<div class="action-card">
+**值班 5 分鐘：四步**
+
+1. **辨認**：做 [4AT](#calc-4at)，≥4 分可能是譫妄；問家屬或護理師「和他平常比，有沒有不一樣？」
+2. **床邊先查**：指尖血糖、SpO₂、生命徵象、尿滯留；看 MAR 新加的藥。[找原因 ›](#delirium-causes)
+3. **非藥物處置**：定向、戴回眼鏡與助聽器、夜間關燈、移除不必要的管路與約束。[第一線 ›](#delirium-nondrug)
+4. **藥物只在危及安全時**：短期、低劑量 haloperidol；除了戒斷，不給 BZD。[藥物 ›](#delirium-drugs)
+
+</div>
+
 ### 為什麼值班醫師一定要會
 
 - 很常見：內科病房約 20–30% 的病人、接受手術的病人約 10–50% 會發生譫妄 [NICE CG103]。
@@ -177,32 +187,32 @@
 | CAM | 一般病房 | 經典工具；需要先做認知測驗，施測者需訓練 | [NICE CG103] |
 | CAM-ICU、ICDSC | ICU，包括插管病人 | 病人不需說話 | [PADIS 2018] |
 
-**4AT 四個項目**
-
-1. **Alertness 清醒程度**：正常 0 分；明顯嗜睡或躁動 4 分。
-2. **AMT4**：問年齡、出生日期、現在在哪裡、今年是哪一年。全對 0 分，錯 1 題 1 分，錯 2 題以上或無法測 2 分。
-3. **Attention 注意力**：請病人從 12 月倒數月份。數到 7 月以上正確 0 分；開始了但不到 7 月或拒絕 1 分；無法進行 2 分。
-4. **Acute change or fluctuating course**：過去兩週內有急性變化或起伏，且到現在仍存在，4 分。
-
 判讀：**≥4 分可能是譫妄**；1–3 分可能有認知障礙；0 分不太可能是譫妄或嚴重認知障礙。
 
 {{CALC:4at}}
 
-### 找原因：值班時的檢查清單
+### 找原因：值班時的檢查清單 {#delirium-causes}
 
 譫妄常是多重原因造成，找到一個不代表找完了。
 
-| 類別 | 要想到的 | 值班可以做的 |
-| --- | --- | --- |
-| 藥物 | Anticholinergic、BZD、opioid、steroid、antihistamine；新加的藥 | 看 MAR，列出 24–48 小時內新加或加量的藥 |
-| 戒斷 | 酒精、BZD | 問飲酒史與居家用藥；CIWA-Ar |
-| 感染 | 肺炎、泌尿道感染、敗血症 | 生命徵象、CBC、UA、CXR |
-| 代謝與缺氧 | 低血鈉、高血鈣、低或高血糖、尿毒、肝性腦病變、hypoxia、CO₂ retention | 指尖血糖、SpO₂、電解質、BUN/Cr、肝功能；懷疑 CO₂ 時做 ABG |
-| 中樞神經 | 中風、顱內出血、癲癇（含 non-convulsive） | 神經學檢查；有局部症狀，或用抗凝血劑的病人跌倒，安排腦部 CT |
-| 身體不適 | 尿滯留、便秘、疼痛、脫水 | 膀胱掃描、查排便紀錄、評估疼痛 |
-| 環境 | 沒戴眼鏡或助聽器、睡眠剝奪、約束、管路 | 移除不必要的管路與約束 |
+**床邊馬上能做**（不用等報告）
 
-### 第一線：非藥物處置
+- **生命徵象、指尖血糖、SpO₂**
+- **藥物**：看 MAR，列出 24–48 小時內新加或加量的藥。要想到：Anticholinergic、BZD、opioid、steroid、antihistamine；新加的藥
+- **身體不適**：膀胱掃描、查排便紀錄、評估疼痛。要想到：尿滯留、便秘、疼痛、脫水
+- **神經學檢查**：有沒有局部症狀
+- **戒斷**：問飲酒史與居家用藥；[CIWA-Ar](#calc-ciwa)。要想到：酒精、BZD
+- **環境**：移除不必要的管路與約束。要想到：沒戴眼鏡或助聽器、睡眠剝奪、約束、管路
+
+**需要開單**（依懷疑的原因）
+
+| 類別 | 要想到的 | 檢查 |
+| --- | --- | --- |
+| 感染 | 肺炎、泌尿道感染、敗血症 | CBC、UA、CXR |
+| 代謝與缺氧 | 低血鈉、高血鈣、低或高血糖、尿毒、肝性腦病變、hypoxia、CO₂ retention | 電解質、BUN/Cr、肝功能；懷疑 CO₂ 時做 ABG |
+| 中樞神經 | 中風、顱內出血、癲癇（含 non-convulsive） | 有局部症狀，或用抗凝血劑的病人跌倒，安排腦部 CT |
+
+### 第一線：非藥物處置 {#delirium-nondrug}
 
 所有指引都把多面向的非藥物處置放在第一線，預防與治療都適用 [NICE CG103]、[SIGN 157]、[PADIS 2018]、[ESAIC 2024]。
 
@@ -213,7 +223,19 @@
 - **生理需求**：水分、營養、排便、疼痛控制。
 - **減少藥物**：停用或減量可能造成譫妄的藥。
 
-### 藥物：只用在特定情況
+### 不要做的事
+
+<div class="dont-box">
+
+- **不要給 BZD**，酒精或 BZD 戒斷除外 [NICE CG103]、[Beers 2023]。
+- **不要先約束**：約束會讓譫妄更嚴重，只在其他方法都無效、而且有立即危險時才短暫使用。
+- **不要用 antipsychotic 預防譫妄**：證據不一致 [NICE CG103]、[PADIS 2018]。
+- **Hypoactive delirium 不要給 antipsychotic**：沒有躁動，就沒有用藥的理由。
+- **不要讓 antipsychotic 跟著病人出院**：每天重新評估，盡快停藥 [NICE CG103]。
+
+</div>
+
+### 藥物：只用在特定情況 {#delirium-drugs}
 
 **Antipsychotic 處理的是躁動帶來的安全問題，不是譫妄本身。** 指引對 antipsychotic 的立場很保守：
 
@@ -227,16 +249,15 @@
 | 躁動危及安全，可口服 | Haloperidol | Hopan 和寧錠 0.5 mg | 老人 0.25–0.5 mg | 給藥前看 QTc 與 K、Mg；注意 EPS [臨床經驗] |
 | 躁動危及安全，無法口服 | Haloperidol IM | Binin-U 易寧優注射液 5 mg/mL | 老人 0.5–1 mg（0.1–0.2 mL） | 同上；IV 給藥 QT 風險較高 [臨床經驗] |
 | Parkinson's disease、Lewy body dementia | Quetiapine | Utapine 優達平膜衣錠 25 mg；Qting 康停懸液劑 25 mg/mL | 12.5–25 mg | 避免 haloperidol [NICE CG103]；選 quetiapine 屬 [臨床經驗] |
-| 酒精或 BZD 戒斷 | Lorazepam | Anxiedin 安靜錠 0.5 mg；Anxicam 安心平注射液 2 mg/mL | 依 CIWA-Ar | 唯一該用 BZD 的情況 [ASAM 2020]；同時給 thiamine（Vit. B1 inj 100 mg/2 mL） |
-| ICU 躁動影響脫離呼吸器 | Dexmedetomidine | Precedex 普利斯德注射劑 200 mcg/2 mL | 由 ICU 團隊調整 | [PADIS 2018]；淺鎮靜時優於 propofol [PADIS 2025] |
 
-### 不要做的事
+- **酒精或 BZD 戒斷**：唯一該用 BZD 的情況 [ASAM 2020]。Lorazepam 依 CIWA-Ar（台中榮總品項：Anxiedin 安靜錠 0.5 mg；Anxicam 安心平注射液 2 mg/mL），同時給 thiamine（Vit. B1 inj 100 mg/2 mL）。詳見[「戒斷」一節](#withdrawal)。
 
-- **不要給 BZD**，酒精或 BZD 戒斷除外 [NICE CG103]、[Beers 2023]。
-- **不要先約束**：約束會讓譫妄更嚴重，只在其他方法都無效、而且有立即危險時才短暫使用。
-- **不要用 antipsychotic 預防譫妄**：證據不一致 [NICE CG103]、[PADIS 2018]。
-- **Hypoactive delirium 不要給 antipsychotic**：沒有躁動，就沒有用藥的理由。
-- **不要讓 antipsychotic 跟著病人出院**：每天重新評估，盡快停藥 [NICE CG103]。
+<details class="fold">
+<summary>ICU 情境：躁動影響脫離呼吸器</summary>
+
+Dexmedetomidine（台中榮總品項：Precedex 普利斯德注射劑 200 mcg/2 mL），劑量由 ICU 團隊調整 [PADIS 2018]；淺鎮靜時優於 propofol [PADIS 2025]。
+
+</details>
 
 ### 病歷與交班
 

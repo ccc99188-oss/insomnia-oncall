@@ -50,7 +50,8 @@ const IDS = {
   "### 床邊排除紅旗": "red-flags", "### 非藥物處置": "non-drug", "## 藥物選擇：依風險分層": "drugs",
   "### 先問睡眠型態：決定短效或中效": "sleep-pattern", "### 第一層：一般成人、低風險": "tier1",
   "### 第二層：高風險病人": "tier2", "## 特殊族群速查": "special", "## 譫妄（delirium）：值班時的辨認與處理": "delirium",
-  "### 篩檢工具": "delirium-screen", "## 戒斷（withdrawal）：值班時的辨認與處理": "withdrawal", "### 酒精戒斷": "alcohol",
+  "### 篩檢工具": "delirium-screen", "### 找原因：值班時的檢查清單": "delirium-causes",
+  "### 第一線：非藥物處置": "delirium-nondrug", "### 藥物：只用在特定情況": "delirium-drugs", "## 戒斷（withdrawal）：值班時的辨認與處理": "withdrawal", "### 酒精戒斷": "alcohol",
   "### BZD 與 Z-drug 戒斷": "bzd-withdrawal", "## 醫囑、病歷、交班範本": "orders", "## 指引對照表與三個矛盾": "guidelines",
   "## 案例練習": "cases", "## 參考文獻": "references", "## 延伸：助眠藥有效，卻減不下來時": "eight-factors",
 };
@@ -85,6 +86,83 @@ if (!s.includes("pubmed.ncbi.nlm.nih.gov/2597811")) {
 }
 // the site footer already carries the dosing disclaimer
 opt("\n藥物劑量為一般成人起始劑量的參考值。實際使用請依仿單、院內處方集與病人狀況調整。\n", "\n", "重複的劑量聲明");
+
+// 10. delirium chapter laid out for the night shift (same text, new order; nothing clinical added)
+{
+  const D0 = s.indexOf("## 譫妄（delirium）"), D1 = s.indexOf("## 戒斷（withdrawal）");
+  if (D0 < 0 || D1 < 0) throw new Error("找不到「譫妄」或「戒斷」章節");
+  let d = s.slice(D0, D1);
+  const dmust = (a, b, label) => {
+    if (!d.includes(a)) throw new Error(`譫妄章找不到：${label}\n  「${a.slice(0, 60)}…」\n請更新 tools/sync-from-doc.js 第 10 段。`);
+    d = d.split(a).join(b);
+  };
+  // pull one table row out by its first cells, returning its cells
+  const takeRow = (prefix, label) => {
+    const m = d.match(new RegExp("^" + prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ".*\\n", "m"));
+    if (!m) throw new Error(`譫妄章找不到表格列：${label}`);
+    d = d.replace(m[0], "");
+    return m[0].trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+  };
+  const block = (start, end, label) => { // text from start up to (not including) end
+    const a = d.indexOf(start), b = d.indexOf(end, a + 1);
+    if (a < 0 || b < 0) throw new Error(`譫妄章找不到段落：${label}`);
+    const t = d.slice(a, b); d = d.slice(0, a) + d.slice(b); return t;
+  };
+
+  // a. 5-minute action card under the chapter intro
+  dmust("除了戒斷，不用 BZD [NICE CG103]。\n",
+    "除了戒斷，不用 BZD [NICE CG103]。\n\n<div class=\"action-card\">\n**值班 5 分鐘：四步**\n\n" +
+    "1. **辨認**：做 [4AT](#calc-4at)，≥4 分可能是譫妄；問家屬或護理師「和他平常比，有沒有不一樣？」\n" +
+    "2. **床邊先查**：指尖血糖、SpO₂、生命徵象、尿滯留；看 MAR 新加的藥。[找原因 ›](#delirium-causes)\n" +
+    "3. **非藥物處置**：定向、戴回眼鏡與助聽器、夜間關燈、移除不必要的管路與約束。[第一線 ›](#delirium-nondrug)\n" +
+    "4. **藥物只在危及安全時**：短期、低劑量 haloperidol；除了戒斷，不給 BZD。[藥物 ›](#delirium-drugs)\n\n</div>\n",
+    "章首段落");
+
+  // b. the 4AT item text repeats the calculator below it
+  const t4 = block("**4AT 四個項目**", "判讀：**≥4 分可能是譫妄**", "4AT 四個項目");
+  if (!/Alertness/.test(t4)) throw new Error("4AT 四個項目段落內容不符");
+
+  // c. cause checklist: what you can do at the bedside first, then what needs an order
+  const hdr = "| 類別 | 要想到的 | 值班可以做的 |";
+  const ta = d.indexOf(hdr);
+  if (ta < 0) throw new Error("譫妄章找不到「找原因」表格");
+  let tb = ta; while (tb < d.length && d[tb] === "|") tb = d.indexOf("\n", tb) + 1;
+  const rows = Object.fromEntries(d.slice(ta, tb).trim().split("\n").slice(2)
+    .map(r => r.replace(/^\||\|$/g, "").split("|").map(c => c.trim())).map(c => [c[0], c]));
+  for (const k of ["藥物", "戒斷", "感染", "代謝與缺氧", "中樞神經", "身體不適", "環境"]) if (!rows[k]) throw new Error(`找原因表少了：${k}`);
+  const causes =
+    "**床邊馬上能做**（不用等報告）\n\n" +
+    "- **生命徵象、指尖血糖、SpO₂**\n" +
+    `- **藥物**：${rows["藥物"][2]}。要想到：${rows["藥物"][1]}\n` +
+    `- **身體不適**：${rows["身體不適"][2]}。要想到：${rows["身體不適"][1]}\n` +
+    "- **神經學檢查**：有沒有局部症狀\n" +
+    `- **戒斷**：${rows["戒斷"][2].replace("CIWA-Ar", "[CIWA-Ar](#calc-ciwa)")}。要想到：${rows["戒斷"][1]}\n` +
+    `- **環境**：${rows["環境"][2]}。要想到：${rows["環境"][1]}\n\n` +
+    "**需要開單**（依懷疑的原因）\n\n" +
+    "| 類別 | 要想到的 | 檢查 |\n| --- | --- | --- |\n" +
+    ["感染", "代謝與缺氧", "中樞神經"].map(k => `| ${k} | ${rows[k][1]} | ${rows[k][2].replace(/^(生命徵象、|指尖血糖、SpO₂、|神經學檢查；)+/, "")} |`).join("\n") + "\n";
+  d = d.slice(0, ta) + causes + d.slice(tb);
+
+  // d. drug table keeps the ward rows; withdrawal points to its chapter, ICU folds away
+  const lz = takeRow("| 酒精或 BZD 戒斷 |", "戒斷 lorazepam");
+  const dx = takeRow("| ICU 躁動", "ICU dexmedetomidine");
+  dmust("### 不要做的事\n", "§DONT§### 不要做的事\n", "不要做的事");
+  const tbl = d.lastIndexOf("|", d.indexOf("§DONT§"));
+  const afterTbl = d.indexOf("\n", tbl) + 1;
+  d = d.slice(0, afterTbl) +
+    `\n- **${lz[0]}**：${lz[4].split("；")[0]}。${lz[1]} ${lz[3]}（台中榮總品項：${lz[2]}），${lz[4].split("；").slice(1).join("；")}。詳見[「戒斷」一節](#withdrawal)。\n\n` +
+    `<details class="fold">\n<summary>ICU 情境：${dx[0].replace(/^ICU\s*/, "")}</summary>\n\n${dx[1]}（台中榮總品項：${dx[2]}），劑量${dx[3]} ${dx[4]}。\n\n</details>\n` +
+    d.slice(afterTbl);
+  d = d.replace("§DONT§", "");
+
+  // e. "don't" list moves above the drug section, as a red box
+  const dont = block("### 不要做的事\n", "### 病歷與交班", "不要做的事");
+  const body = dont.replace("### 不要做的事\n", "").trim();
+  const H = "### 藥物：只用在特定情況 {#delirium-drugs}\n";
+  dmust(H, `### 不要做的事\n\n<div class="dont-box">\n\n${body}\n\n</div>\n\n${H}`, "藥物小節");
+
+  s = s.slice(0, D0) + d + s.slice(D1);
+}
 
 // 9. safety net: the public site must not carry internal codes
 const leak = s.match(/[（，][A-Z]{2,3}\d{2,3}[）；，]|缺藥|藥碼/);
