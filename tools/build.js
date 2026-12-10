@@ -301,6 +301,7 @@ pageMd = foldAfter(pageMd, "### 常見戒斷物質與時間", "展開 {n} 種物
 pageMd = foldAfter(pageMd, "### 失眠治療主指引", "展開 {n} 份失眠治療指引的重點");
 pageMd = foldAfter(pageMd, "### 值班情境搭配的指引", "展開 {n} 份值班情境指引的重點");
 pageMd = foldAfter(pageMd, "## 參考文獻", "展開 {n} 筆參考文獻");
+pageMd = foldSection(pageMd, "### 三個矛盾（教學討論用）", "展開三個矛盾與討論題");
 const body = render(pageMd);
 
 const tocHtml = toc.map(c =>
