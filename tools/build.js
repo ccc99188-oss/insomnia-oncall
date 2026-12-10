@@ -292,6 +292,7 @@ function foldSection(src, heading, label) {
   return lines.join("\n");
 }
 let pageMd = md.split("\n").slice(3).join("\n");
+pageMd = foldSection(pageMd, "## 案例練習", "展開 7 題互動案例（作答紀錄會保留）");
 pageMd = foldSection(pageMd, "## 延伸：助眠藥有效，卻減不下來時", "展開干擾睡眠的八大因素與衛教連結");
 pageMd = foldAfter(pageMd, "### 為什麼值班醫師一定要會", "展開：盛行率、後果與 hypoactive 型（{n} 點）");
 pageMd = foldAfter(pageMd, "**4AT 四個項目**", "展開 4AT 各項評分說明（計算器內也有）");

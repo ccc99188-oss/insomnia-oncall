@@ -98,6 +98,7 @@
     });
     // TOC links like #case-5 switch to that case
     var fromHash = function () {
+      if (location.hash === "#cases") openAncestors(wrap);
       var m = location.hash.match(/^#case-(\d+)$/);
       if (m) { go(+m[1] - 1, false); document.getElementById("case-" + m[1]).scrollIntoView(); }
     };
