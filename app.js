@@ -10,9 +10,20 @@
   function openHashTarget() {
     var id = decodeURIComponent(location.hash.slice(1));
     var el = id && document.getElementById(id);
-    if (el && el.parentElement && el.parentElement.closest("details:not([open])")) { openAncestors(el); el.scrollIntoView(); }
+    if (!el) return;
+    if (el.matches("section.chapter")) el = el.querySelector("h2") || el; // chapter ids sit on both section and h2
+    var moved = false;
+    if (el.parentElement && el.parentElement.closest("details:not([open])")) { openAncestors(el); moved = true; }
+    // a link to a folded chapter's own heading opens that chapter
+    var next = el.nextElementSibling;
+    if (/^H[23]$/.test(el.tagName) && next && next.matches("details.fold") && !next.open) { next.open = true; moved = true; }
+    if (moved) el.scrollIntoView();
   }
   window.addEventListener("hashchange", openHashTarget);
+  document.addEventListener("click", function (e) { // same hash clicked again after closing the fold
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a && a.getAttribute("href") === location.hash) setTimeout(openHashTarget, 0);
+  });
   openHashTarget();
 
   // print the folded reference blocks open, then restore

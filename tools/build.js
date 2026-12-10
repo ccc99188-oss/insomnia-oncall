@@ -292,6 +292,9 @@ function foldSection(src, heading, label) {
   return lines.join("\n");
 }
 let pageMd = md.split("\n").slice(3).join("\n");
+pageMd = foldSection(pageMd, "## 特殊族群速查", "展開 9 類特殊族群的選藥顧慮（老人、肝腎、OSA、opioid、懷孕等）");
+pageMd = foldSection(pageMd, "## 譫妄（delirium）", "展開譫妄：辨認、4AT 篩檢、找原因、處置與交班");
+pageMd = foldSection(pageMd, "## 戒斷（withdrawal）", "展開戒斷：酒精（CIWA-Ar、PAWSS）、BZD、opioid、升級時機");
 pageMd = foldSection(pageMd, "## 案例練習", "展開 7 題互動案例（作答紀錄會保留）");
 pageMd = foldSection(pageMd, "## 延伸：助眠藥有效，卻減不下來時", "展開干擾睡眠的八大因素與衛教連結");
 pageMd = foldAfter(pageMd, "### 為什麼值班醫師一定要會", "展開：盛行率、後果與 hypoactive 型（{n} 點）");

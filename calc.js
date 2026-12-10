@@ -90,6 +90,7 @@
     var el = id && document.getElementById(id);
     if (el && el.tagName === "DETAILS" && el.classList.contains("calc-box") && !el.open) {
       el.open = true;
+      for (var d = el.parentElement && el.parentElement.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
       el.scrollIntoView();
     }
   }
