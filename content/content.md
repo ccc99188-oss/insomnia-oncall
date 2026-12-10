@@ -427,19 +427,21 @@ P: 1. 補開 zolpidem 5 mg ST（住院首次，先用較低劑量）
 3. Riemann D, et al. [The European Insomnia Guideline: an update on the diagnosis and treatment of insomnia 2023](https://pure.uva.nl/ws/files/260029353/Journal_of_Sleep_Research_-_2023_-_Riemann_-_The_European_Insomnia_Guideline.pdf). *J Sleep Res.* 2023;32(6):e14035.
 4. Sateia MJ, et al. [Clinical practice guideline for the pharmacologic treatment of chronic insomnia in adults: an AASM clinical practice guideline](https://pmc.ncbi.nlm.nih.gov/articles/PMC5263087/). *J Clin Sleep Med.* 2017;13(2):307–349.
 5. Qaseem A, et al. [Management of chronic insomnia disorder in adults: a clinical practice guideline from the American College of Physicians](https://pubmed.ncbi.nlm.nih.gov/27136449/). *Ann Intern Med.* 2016;165(2):125–133.
-6. American Geriatrics Society Beers Criteria Update Expert Panel. American Geriatrics Society 2023 updated AGS Beers Criteria for potentially inappropriate medication use in older adults. *J Am Geriatr Soc.* 2023.
+6. American Geriatrics Society Beers Criteria Update Expert Panel. [American Geriatrics Society 2023 updated AGS Beers Criteria for potentially inappropriate medication use in older adults](https://pubmed.ncbi.nlm.nih.gov/37139824/). *J Am Geriatr Soc.* 2023;71(7):2052–2081.
 7. Lewis K, et al. [A focused update to the clinical practice guidelines for the prevention and management of pain, anxiety, agitation/sedation, delirium, immobility, and sleep disruption in adult patients in the ICU](https://sccm.org/clinical-resources/guidelines/guidelines/focused-update-padis-guideline). *Crit Care Med.* 2025;53(3):e711–e727.
 8. [Joint Clinical Practice Guideline on Benzodiazepine Tapering: Considerations When Risks Outweigh Benefits](https://www.asam.org/news/detail/2025/06/17/new-benzodiazepine-tapering-guideline-emphasizes-patient-centered-approach). *J Gen Intern Med.* 2025;40(12):2814–2859.
 9. American Society of Addiction Medicine. [The ASAM Clinical Practice Guideline on Alcohol Withdrawal Management](https://www.asam.org/docs/default-source/quality-science/the_asam_clinical_practice_guideline_on_alcohol-1.pdf). *J Addict Med.* 2020;14(3S Suppl 1):1–72.
 10. National Institute for Health and Care Excellence. [Delirium: prevention, diagnosis and management in hospital and long-term care (CG103)](https://www.nice.org.uk/guidance/cg103). 2010, updated 2023.
 11. Scottish Intercollegiate Guidelines Network. [SIGN 157: Risk reduction and management of delirium](https://sign.ac.uk/sign-157-delirium). 2019.
 12. Aldecoa C, et al. [Update of the European Society of Anaesthesiology and Intensive Care Medicine evidence-based and consensus-based guideline on postoperative delirium in adult patients](https://pubmed.ncbi.nlm.nih.gov/37599617/). *Eur J Anaesthesiol.* 2024;41(2):81–108.
-13. Devlin JW, et al. Clinical practice guidelines for the prevention and management of pain, agitation/sedation, delirium, immobility, and sleep disruption in adult patients in the ICU (PADIS). *Crit Care Med.* 2018;46(9):e825–e873.
-14. Girard TD, et al. Haloperidol and ziprasidone for treatment of delirium in critical illness (MIND-USA). *N Engl J Med.* 2018;379:2506–2516.
+13. Devlin JW, et al. [Clinical practice guidelines for the prevention and management of pain, agitation/sedation, delirium, immobility, and sleep disruption in adult patients in the ICU (PADIS)](https://pubmed.ncbi.nlm.nih.gov/30113379/). *Crit Care Med.* 2018;46(9):e825–e873.
+14. Girard TD, et al. [Haloperidol and ziprasidone for treatment of delirium in critical illness (MIND-USA)](https://pubmed.ncbi.nlm.nih.gov/30346242/). *N Engl J Med.* 2018;379(26):2506–2516.
 15. Andersen-Ranberg NC, et al. [Haloperidol for the treatment of delirium in ICU patients (AID-ICU)](https://pubmed.ncbi.nlm.nih.gov/36286254/). *N Engl J Med.* 2022;387:2425–2435.
 16. National Institute for Health and Care Excellence. [Alcohol-use disorders: diagnosis and management of physical complications (CG100)](https://www.nice.org.uk/guidance/cg100/chapter/1-Guidance). 2010, updated 2017.
+17. Sullivan JT, et al. [Assessment of alcohol withdrawal: the revised Clinical Institute Withdrawal Assessment for Alcohol scale (CIWA-Ar)](https://pubmed.ncbi.nlm.nih.gov/2597811/). *Br J Addict.* 1989;84(11):1353–1357.
+18. Maldonado JR, et al. [Prospective validation study of the Prediction of Alcohol Withdrawal Severity Scale (PAWSS) in medically ill inpatients](https://pubmed.ncbi.nlm.nih.gov/25999438/). *Alcohol Alcohol.* 2015;50(5):509–518.
+19. [4AT – rapid clinical test for delirium：User guide](https://www.the4at.com/userguide).
 
-藥物劑量為一般成人起始劑量的參考值。實際使用請依仿單、院內處方集與病人狀況調整。
 
 ## 延伸：助眠藥有效，卻減不下來時 {#eight-factors}
 

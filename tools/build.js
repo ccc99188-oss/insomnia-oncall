@@ -233,6 +233,16 @@ const html = `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>值班失眠處置｜實習醫學生講義</title>
 <meta name="description" content="值班時病人睡不著怎麼辦？從排除譫妄、戒斷與次發原因，到依睡眠型態與風險選擇助眠藥，附國際指引出處、互動案例練習、藥物搜尋與 4AT、PAWSS、CIWA-Ar 計算器。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="林俊言醫師作品集">
+<meta property="og:title" content="值班常見主訴：病人睡不著怎麼辦？">
+<meta property="og:description" content="實習醫學生值班講義：先排除譫妄、戒斷與次發原因，再依睡眠型態與風險選藥。附 7 個互動案例、藥物搜尋與 4AT、PAWSS、CIWA-Ar 計算器。">
+<meta property="og:url" content="https://ccc99188-oss.github.io/insomnia-oncall/">
+<meta property="og:image" content="https://ccc99188-oss.github.io/insomnia-oncall/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2f5d8a">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -318,6 +328,16 @@ const pocketHtml = `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>值班口袋卡：病人睡不著｜一頁版</title>
 <meta name="description" content="值班時病人睡不著的一頁口袋卡：五步驟、紅旗、依風險選藥、醫囑與交班要點。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="林俊言醫師作品集">
+<meta property="og:title" content="值班口袋卡：病人睡不著（一頁版）">
+<meta property="og:description" content="看、問、排、選、寫：值班五步驟、依風險選藥、醫囑與交班要點，可存到手機或印成一張 A4。">
+<meta property="og:url" content="https://ccc99188-oss.github.io/insomnia-oncall/pocket.html">
+<meta property="og:image" content="https://ccc99188-oss.github.io/insomnia-oncall/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2f5d8a">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">

@@ -69,7 +69,7 @@ ${radios("gate", [{ v: 1, label: "是", hint: "繼續計分" }, { v: 0, label: "
 <fieldset class="item pawss-scored"><legend>B. 問病人（每項 1 分）</legend>${B.map((q, i) => cb(q, i + 1)).join("")}</fieldset>
 <fieldset class="item pawss-scored"><legend>C. 臨床證據（每項 1 分）</legend>${C.map((q, i) => cb(q, i + 9)).join("")}</fieldset>`;
   return shell("pawss", "PAWSS 嚴重酒精戒斷風險", "入院時用來預測哪些人會發生中重度（併發症）酒精戒斷，總分 0–10 分。",
-    body, `題目依 Maldonado 等人 2015 年 PAWSS 表單翻譯。PAWSS 是篩檢工具，用來決定誰需要密切監測或預防性治療，不是用來診斷戒斷 <span class="tag">ASAM 2020</span>。本頁不會儲存任何輸入。`);
+    body, `題目依 <a href="https://pubmed.ncbi.nlm.nih.gov/25999438/" target="_blank" rel="noopener">Maldonado 等人 2015 年</a> PAWSS 表單翻譯。PAWSS 是篩檢工具，用來決定誰需要密切監測或預防性治療，不是用來診斷戒斷 <span class="tag">ASAM 2020</span>。本頁不會儲存任何輸入。`);
 }
 
 // ---------- CIWA-Ar ----------
@@ -83,15 +83,15 @@ function ciwa() {
     { n: "anxiety", t: "4. 焦慮", s: "問：「你會覺得緊張嗎？」並觀察。", a: seven("沒有焦慮，很放鬆", "輕微焦慮", "中度焦慮，或防衛、拘謹，推斷有焦慮", "相當於重度譫妄或急性精神病的恐慌狀態") },
     { n: "agitation", t: "5. 躁動", s: "觀察。", a: seven("活動正常", "比平常稍微活動多一些", "中度坐立不安", "會談中大部分時間來回踱步，或一直翻來覆去") },
     { n: "tactile", t: "6. 觸覺異常", s: "問：「有沒有覺得癢、針刺感、灼熱感、麻木，或像有蟲在皮膚上爬？」", a: sens("癢、刺痛、灼熱或麻木感") },
-    { n: "auditory", t: "7. 聽覺異常", s: "問：「周圍的聲音有沒有比較刺耳？會不會讓你嚇一跳？有沒有聽到讓你不安的聲音，或明知不存在的聲音？」", a: sens("聲音刺耳或易受驚嚇") },
+    { n: "auditory", t: "7. 聽覺異常", s: "問：「對周圍的聲音有沒有比較敏感？會不會比較刺耳？會不會讓你嚇一跳？有沒有聽到讓你不安的聲音，或明知不存在的聲音？」", a: sens("聲音刺耳或易受驚嚇") },
     { n: "visual", t: "8. 視覺異常", s: "問：「光線看起來會不會太亮？顏色有沒有不一樣？會不會刺眼？有沒有看到讓你不安的東西，或明知不存在的東西？」", a: sens("光線敏感") },
-    { n: "headache", t: "9. 頭痛、頭脹", s: "問：「頭會不會不舒服？像有東西箍住頭？」不評估頭暈。", a: ["沒有", "非常輕微", "輕微", "中度", "中重度", "重度", "非常重度", "極度嚴重"] },
+    { n: "headache", t: "9. 頭痛、頭脹", s: "問：「頭的感覺跟平常不一樣嗎？像有東西箍住頭嗎？」不評估頭暈或頭重腳輕，只評嚴重度。", a: ["沒有", "非常輕微", "輕微", "中度", "中重度", "重度", "非常重度", "極度嚴重"] },
     { n: "orient", t: "10. 定向感與意識清晰度", s: "問：「今天幾月幾號？這裡是哪裡？我是誰？」", a: ["定向正常，能做連續加法", "無法做連續加法，或不確定日期", "日期錯，但差距 ≤2 天", "日期錯，差距 >2 天", "地點或人物定向錯誤"] },
   ];
   const body = items.map(it => `<fieldset class="item item-ciwa"><legend>${it.t}</legend><p class="item-s">${it.s}</p>
 ${radios("q_" + it.n, it.a.map((h, v) => ({ v, label: String(v), hint: h })))}</fieldset>`).join("");
   return shell("ciwa", "CIWA-Ar 酒精戒斷嚴重度", "10 項，總分 0–67 分。病人需要能回答問題；給藥後約 1 小時重新評分。",
-    body, `題目依 Sullivan 等人 1989 年 CIWA-Ar 原版翻譯；分級依 <span class="tag">ASAM 2020</span>，給藥門檻與重評間隔請依院內 protocol。CIWA-Ar 是追蹤嚴重度用的，<strong>不是</strong>用來診斷戒斷：感染、疼痛、焦慮都會讓分數升高。本頁不會儲存任何輸入。`);
+    body, `題目依 Sullivan 等人 1989 年 CIWA-Ar 原版翻譯（對照 <a href="https://adai.uw.edu/instruments/pdf/Clinical_Institute_Withdrawal_Assessment_for_Alcohol_Revised_67.pdf" target="_blank" rel="noopener">華盛頓大學 ADAI 版表單</a>）；分級依 <span class="tag">ASAM 2020</span>，給藥門檻與重評間隔請依院內 protocol。CIWA-Ar 是追蹤嚴重度用的，<strong>不是</strong>用來診斷戒斷：感染、疼痛、焦慮都會讓分數升高。本頁不會儲存任何輸入。`);
 }
 
 module.exports = {
