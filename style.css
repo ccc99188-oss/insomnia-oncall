@@ -254,3 +254,120 @@ details.answer[open] { padding-bottom: 8px; }
   .calc { scroll-margin-top: 60px; }
 }
 @media (max-width: 600px) { .calc-result { margin-right: 44px; } }
+
+/* ---------- interactive cases ---------- */
+.case-progress { font-size: .92rem; color: var(--muted); }
+.case-progress b { color: var(--accent); font-size: 1.1rem; }
+.case { border-top: 1px solid var(--line); padding-top: 4px; margin-top: 18px; }
+.case-stem { background: var(--bg); border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 0 8px 8px 0; }
+.case-q { font-weight: 700; margin-bottom: 6px; }
+.case-opts { display: grid; gap: 8px; }
+.case-opt {
+  width: 100%; display: flex; gap: 10px; align-items: flex-start; text-align: left;
+  font: inherit; font-size: .95rem; line-height: 1.55; color: var(--text); cursor: pointer;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px;
+}
+.case-opt:hover { border-color: var(--accent); }
+.case-letter {
+  flex: none; width: 1.8em; height: 1.8em; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: .85rem; background: var(--accent-soft); color: var(--accent);
+}
+.case-opt.ok-true { border-color: #3c8d5a; background: #e8f5ec; }
+.case-opt.ok-true .case-letter { background: #3c8d5a; color: #fff; }
+.case-opt.ok-partial { border-color: var(--warn); background: var(--warn-soft); }
+.case-opt.ok-partial .case-letter { background: var(--warn); color: #fff; }
+.case-opt.ok-false { border-color: #c0392b; background: #fbe9e7; }
+.case-opt.ok-false .case-letter { background: #c0392b; color: #fff; }
+@media (prefers-color-scheme: dark) {
+  .case-opt.ok-true { background: #1c3324; }
+  .case-opt.ok-false { background: #3a1f1c; }
+}
+.case-fb { font-size: .9rem; margin: 4px 0 2px 2.6em; padding: 6px 10px; border-radius: 6px; line-height: 1.6; }
+.case-fb.fb-true { color: #2e6e46; }
+.case-fb.fb-partial { color: var(--warn); }
+.case-fb.fb-false { color: #b03a2e; }
+@media (prefers-color-scheme: dark) {
+  .case-fb.fb-true { color: #7fd19b; }
+  .case-fb.fb-false { color: #f09a8f; }
+}
+.case-fb .tag { color: var(--accent); }
+.case-fb .tag-exp { color: var(--exp); }
+.case details.answer { margin-top: 12px; }
+
+/* ---------- drug search ---------- */
+.drug-search {
+  margin: 14px 0 18px; padding: 12px 14px; border: 2px solid var(--accent); border-radius: 12px; background: var(--bg);
+  scroll-margin-top: 64px;
+}
+.drug-search label { display: block; font-size: .9rem; color: var(--muted); margin-bottom: 8px; }
+.drug-search label b { color: var(--text); }
+.drug-input { position: relative; }
+.drug-input input {
+  width: 100%; font: inherit; font-size: 1rem; padding: 10px 40px 10px 12px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--text);
+}
+.drug-input input:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+.drug-input input::-webkit-search-cancel-button { display: none; }
+.drug-clear {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 30px; height: 30px;
+  border: 0; border-radius: 50%; background: transparent; color: var(--muted); font-size: 1.2rem; cursor: pointer; display: none;
+}
+.drug-search.has-q .drug-clear { display: block; }
+.drug-count { font-size: .88rem; color: var(--muted); margin: 10px 0 6px; }
+.drug-card { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 8px 12px; margin: 8px 0; font-size: .9rem; }
+.drug-where a { font-size: .82rem; font-weight: 700; text-decoration: none; }
+.drug-card dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 6px 0 2px; }
+.drug-card dt { color: var(--muted); font-size: .82rem; padding-top: 2px; }
+.drug-card dd { margin: 0; line-height: 1.55; }
+.drug-card p { margin: 6px 0 2px; }
+@media (max-width: 480px) {
+  .drug-card dl { grid-template-columns: 1fr; }
+  .drug-card dt { padding-top: 6px; }
+}
+mark { background: #ffe58a; color: inherit; padding: 0 1px; border-radius: 2px; }
+@media (prefers-color-scheme: dark) { mark { background: #6b5a14; } }
+tr.flash td, li.flash, p.flash { animation: flash 2.2s ease-out; }
+@keyframes flash { 0%, 40% { background: #ffe58a; } 100% { background: transparent; } }
+
+/* ---------- pocket card page ---------- */
+.pocket-page { background: var(--bg); }
+.pocket-head {
+  max-width: 1000px; margin: 0 auto; padding: 16px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap;
+}
+.pocket-head .kicker { color: var(--accent); font-weight: 700; opacity: 1; }
+.pocket-head h1 { margin: 0; font-size: clamp(1.3rem, 4vw, 1.7rem); line-height: 1.3; }
+.pocket-actions { display: flex; gap: 8px; }
+.pocket-actions button, .pocket-actions a {
+  font: inherit; font-size: .9rem; padding: 6px 14px; border-radius: 999px; cursor: pointer; text-decoration: none;
+  border: 1px solid var(--accent); background: var(--surface); color: var(--accent);
+}
+.pocket { max-width: 1000px; margin: 0 auto; padding: 0 16px 16px; display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.pk { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 16px 10px; }
+.pk h2 { font-size: 1.05rem; margin: 10px 0 6px; padding-bottom: 4px; }
+.pk-steps, .pk-drugs, .pk-tools { grid-column: 1 / -1; }
+.pk ul, .pk ol { margin: 4px 0; }
+.pk-note { font-size: .88rem; color: var(--muted); margin: 4px 0; }
+.pk .table-wrap { margin: 6px 0; }
+.pocket-foot { max-width: 1000px; margin: 0 auto; padding: 0 16px 32px; font-size: .78rem; color: var(--muted); }
+@media (max-width: 700px) { .pocket { grid-template-columns: minmax(0, 1fr); } }
+.pk { min-width: 0; }
+
+@media print {
+  @page { size: A4; margin: 9mm; }
+  .pocket-page { background: #fff; font-size: 9.6pt; line-height: 1.42; }
+  .pocket-actions { display: none; }
+  .pocket-head { padding: 0 0 4px; }
+  .pocket-head h1 { font-size: 15pt; }
+  .pocket { padding: 0; gap: 6px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .pk { padding: 0 10px 4px; border-color: #bbb; break-inside: avoid; }
+  .pk h2 { font-size: 11pt; margin: 5px 0 3px; border-bottom-width: 1px; }
+  .pk li { margin: 1px 0; }
+  .pk table { font-size: 8.8pt; line-height: 1.38; }
+  .pk th, .pk td { padding: 3px 6px; }
+  .pk td { min-width: 0; }
+  .pk .tag { font-size: 7.5pt; }
+  .pocket-foot { padding: 4px 0 0; font-size: 7.5pt; }
+  .pocket-page a { color: inherit; text-decoration: none; }
+  .case-opt, .case-fb { break-inside: avoid; }
+  .drug-search { display: none; }
+}

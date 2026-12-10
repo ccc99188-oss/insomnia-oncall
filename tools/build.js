@@ -16,7 +16,7 @@ function inline(text) {
   let s = text.replace(/`([^`]+)`/g, (m, c) => { codes.push(c); return `\u0000${codes.length - 1}\u0000`; });
   s = esc(s);
   s = s.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, (m, t, u) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`);
-  s = s.replace(/\[([^\]]+)\]\((#[\w-]+)\)/g, (m, t, u) => `<a href="${u}">${t}</a>`);
+  s = s.replace(/\[([^\]]+)\]\((#[\w-]+|[\w-]+\.html(?:#[\w-]+)?)\)/g, (m, t, u) => `<a href="${u}">${t}</a>`);
   s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   s = s.replace(/(^|[^*])\*([^*\s][^*]*?)\*(?!\*)/g, "$1<em>$2</em>");
   // evidence tags like [AASM 2017] / [臨床經驗]
@@ -76,6 +76,8 @@ function render(src) {
     const line = lines[i];
     if (!line.trim()) { i++; continue; }
     if (line === "{{FLOWCHART}}") { out += flowchart(); i++; continue; }
+    if (line === "{{CASES}}") { out += renderCases(); i++; continue; }
+    if (line === "{{DRUGSEARCH}}") { out += drugSearch(); i++; continue; }
     const cm = line.match(/^\{\{CALC:(\w+)\}\}$/);
     if (cm) { out += calcs[cm[1]](inline); i++; continue; }
     if (line.startsWith("```")) {
@@ -141,6 +143,37 @@ function render(src) {
   return out;
 }
 
+// ---------- interactive cases ----------
+function renderCases() {
+  const cases = require("../content/cases.js");
+  const letters = "ABCDEFG";
+  let h = `<p class="case-progress" aria-live="polite">已答對 <b>0</b> / ${cases.length} 題</p>`;
+  cases.forEach((c, n) => {
+    const id = `case-${n + 1}`;
+    const title = `案例 ${n + 1}：${c.title}`;
+    if (toc.length) toc[toc.length - 1].sub.push({ id, text: title });
+    h += `<article class="case" data-case>
+<h3 id="${id}">${inline(title)}</h3>
+<p class="case-stem">${inline(c.stem)}</p>
+<p class="case-q">你會怎麼做？</p>
+<div class="case-opts">${c.options.map((o, k) => `<div class="case-item">
+<button type="button" class="case-opt" data-ok="${o.ok}"><span class="case-letter">${letters[k]}</span><span>${inline(o.text)}</span></button>
+<div class="case-fb" hidden><b class="case-verdict"></b>${inline(o.why)}</div></div>`).join("")}</div>
+<details class="answer"><summary>完整解說：${inline(c.answer)}</summary>${c.explain.map(p => `<p>${inline(p)}</p>`).join("")}</details>
+</article>`;
+  });
+  return h;
+}
+
+// ---------- drug search box (filled by app.js) ----------
+function drugSearch() {
+  return `<div class="drug-search" id="drug-search" role="search">
+<label for="drug-q"><b>查藥物</b>：輸入學名、商品名或中文名，例如 Stilnox、美舒鬱、haloperidol</label>
+<div class="drug-input"><input id="drug-q" type="search" placeholder="搜尋藥物…" autocomplete="off" enterkeyhint="search"><button type="button" class="drug-clear" aria-label="清除搜尋">×</button></div>
+<div class="drug-results" aria-live="polite"></div>
+</div>`;
+}
+
 // ---------- flowchart (same layout as the handout's drawing) ----------
 function flowchart() {
   const box = (cx, y, w, h, k) =>
@@ -191,7 +224,7 @@ const tocHtml = toc.map(c =>
   `</li>`).join("");
 
 const read = f => fs.readFileSync(path.join(root, f));
-const assetVer = crypto.createHash("sha1").update(read("style.css")).update(read("calc.js")).digest("hex").slice(0, 8);
+const assetVer = crypto.createHash("sha1").update(read("style.css")).update(read("calc.js")).update(read("app.js")).digest("hex").slice(0, 8);
 
 const html = `<!DOCTYPE html>
 <html lang="zh-Hant">
@@ -199,7 +232,7 @@ const html = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>值班失眠處置｜實習醫學生講義</title>
-<meta name="description" content="值班時病人睡不著怎麼辦？從排除譫妄、戒斷與次發原因，到依睡眠型態與風險選擇助眠藥，附國際指引出處與案例練習。">
+<meta name="description" content="值班時病人睡不著怎麼辦？從排除譫妄、戒斷與次發原因，到依睡眠型態與風險選擇助眠藥，附國際指引出處、互動案例練習、藥物搜尋與 4AT、PAWSS、CIWA-Ar 計算器。">
 <meta name="theme-color" content="#2f5d8a">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -214,7 +247,7 @@ const html = `<!DOCTYPE html>
     <p class="kicker">學習資源・值班常見主訴</p>
     <h1>${esc(title)}</h1>
     <p class="byline">${esc(byline)}</p>
-    <p class="quick">量表計算器：<a href="#calc-4at">4AT（譫妄）</a><a href="#calc-pawss">PAWSS（戒斷風險）</a><a href="#calc-ciwa">CIWA-Ar（戒斷嚴重度）</a></p>
+    <p class="quick"><span>快速工具：</span><a href="pocket.html">一頁口袋卡</a><a href="#drug-search">查藥物</a><a href="#cases">案例練習</a><a href="#calc-4at">4AT</a><a href="#calc-pawss">PAWSS</a><a href="#calc-ciwa">CIWA-Ar</a></p>
     <p class="legend"><span class="tag">指引出處</span> 有國際指引根據　<span class="tag tag-exp">臨床經驗</span> 沒有直接證據，屬臨床經驗</p>
   </div>
 </header>
@@ -231,7 +264,7 @@ ${body}
 </div>
 <footer class="site-footer">
   <p>本頁為醫學教育用途，內容整理自所列國際指引與臨床經驗，不能取代個別病人的臨床判斷。藥物劑量為一般成人起始劑量參考，實際使用請依仿單、院內處方集與病人狀況調整。台中榮總品項依該院藥品手冊整理，品項與供貨會變動。</p>
-  <p>最後更新 2026-12-09 ・ <a href="https://ccc99188-oss.github.io/">回到林俊言醫師作品集</a></p>
+  <p>最後更新 2026-12-10 ・ <a href="https://ccc99188-oss.github.io/">回到林俊言醫師作品集</a></p>
 </footer>
 <button class="to-top" type="button" aria-label="回到頁首" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <script>
@@ -248,7 +281,9 @@ ${body}
   }
   window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
   var tocBox = document.querySelector('.toc details');
-  if (window.matchMedia('(max-width: 960px)').matches) tocBox.removeAttribute('open');
+  var narrow = window.matchMedia('(max-width: 960px)');
+  if (narrow.matches) tocBox.removeAttribute('open');
+  if (narrow.addEventListener) narrow.addEventListener('change', function(e){ if (e.matches) tocBox.removeAttribute('open'); else tocBox.setAttribute('open', ''); });
   links.forEach(function(a){ a.addEventListener('click', function(){ if (window.matchMedia('(max-width: 960px)').matches) tocBox.removeAttribute('open'); }); });
 })();
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
@@ -256,15 +291,79 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 }
 </script>
 <script src="calc.js?v=${assetVer}"></script>
+<script src="app.js?v=${assetVer}"></script>
 </body>
 </html>
 `;
 
 fs.writeFileSync(path.join(root, "index.html"), html);
 
+// ---------- one-page pocket card (pieces pulled from content.md) ----------
+function piece(heading) {
+  const lines = md.split("\n");
+  const start = lines.findIndex(l => l.startsWith(heading));
+  if (start < 0) throw new Error("pocket: heading not found: " + heading);
+  const level = heading.match(/^#+/)[0].length;
+  let end = start + 1;
+  while (end < lines.length && !(/^#+ /.test(lines[end]) && lines[end].match(/^#+/)[0].length <= level)) end++;
+  return lines.slice(start + 1, end).join("\n");
+}
+const pocketSrc = piece("## 口袋卡")
+  .split("\n").filter(l => !l.includes("pocket.html") && !l.startsWith("**看、問、排、選、寫**")).join("\n");
+const phoneSrc = piece("### 接到電話時").split("\n").filter(l => l.startsWith("- ")).join("\n");
+const pocketHtml = `<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>值班口袋卡：病人睡不著｜一頁版</title>
+<meta name="description" content="值班時病人睡不著的一頁口袋卡：五步驟、紅旗、依風險選藥、醫囑與交班要點。">
+<meta name="theme-color" content="#2f5d8a">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css?v=${assetVer}">
+</head>
+<body class="pocket-page">
+<header class="pocket-head">
+  <div>
+    <p class="kicker">值班口袋卡</p>
+    <h1>病人睡不著：看、問、排、選、寫</h1>
+  </div>
+  <div class="pocket-actions">
+    <button type="button" onclick="window.print()">列印</button>
+    <a href="./">完整講義</a>
+  </div>
+</header>
+<main class="pocket">
+  <section class="pk pk-steps"><h2>五步驟</h2>${render(pocketSrc.split("\n").filter(l => !l.startsWith("|") && !l.startsWith("半夜")).join("\n"))}</section>
+  <section class="pk pk-drugs"><h2>依風險選藥</h2>${render(pocketSrc.split("\n").filter(l => l.startsWith("|") || l.startsWith("半夜")).join("\n"))}</section>
+  <section class="pk pk-phone"><h2>電話中先問護理師</h2>${render(phoneSrc)}<p class="pk-note">問完原則上都要去床邊看病人。</p></section>
+  <section class="pk pk-write"><h2>醫囑與交班</h2>
+    <ul>
+      <li><strong>醫囑三件事</strong>：劑量、可重複幾次、幾點後不給。Zolpidem 要預留 7–8 小時睡眠。</li>
+      <li><strong>病歷</strong>：A 欄寫出排除了哪些原因（譫妄、戒斷、疼痛、缺氧、尿滯留）。</li>
+      <li><strong>交班五要素</strong>：哪一床、發生什麼事、排除了什麼、做了什麼、請 primary team 決定什麼。</li>
+    </ul>
+  </section>
+  <section class="pk pk-tools"><h2>床邊量表</h2>
+    <p><a href="./#calc-4at">4AT</a> 譫妄篩檢，≥4 分可能是譫妄 ・ <a href="./#calc-pawss">PAWSS</a> 嚴重酒精戒斷風險，≥4 分高風險 ・ <a href="./#calc-ciwa">CIWA-Ar</a> 戒斷嚴重度：&lt;10 輕度、10–18 中度、≥19 重度</p>
+  </section>
+</main>
+<footer class="pocket-foot">林俊言醫師 ・ 實習醫學生教學講義 ・ 2026-12-10 ・ 劑量為一般成人起始劑量參考，請依仿單、院內處方集與病人狀況調整。完整內容與出處：ccc99188-oss.github.io/insomnia-oncall</footer>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js'); });
+}
+</script>
+</body>
+</html>
+`;
+fs.writeFileSync(path.join(root, "pocket.html"), pocketHtml);
+
 // service worker: cache name changes whenever any shipped file changes
-const shell = ["./", "index.html", `style.css?v=${assetVer}`, `calc.js?v=${assetVer}`, "manifest.webmanifest", "icon.svg", "icon-180.png", "icon-192.png", "icon-512.png"];
-const swVer = crypto.createHash("sha1").update(html).update(read("style.css")).update(read("calc.js")).digest("hex").slice(0, 10);
+const shell = ["./", "index.html", "pocket.html", `style.css?v=${assetVer}`, `calc.js?v=${assetVer}`, `app.js?v=${assetVer}`, "manifest.webmanifest", "icon.svg", "icon-180.png", "icon-192.png", "icon-512.png"];
+const swVer = crypto.createHash("sha1").update(html).update(pocketHtml).update(read("style.css")).update(read("calc.js")).update(read("app.js")).digest("hex").slice(0, 10);
 fs.writeFileSync(path.join(root, "sw.js"), `// generated by tools/build.js
 const CACHE = "insomnia-oncall-${swVer}";
 const SHELL = ${JSON.stringify(shell)};
@@ -283,9 +382,9 @@ self.addEventListener("fetch", e => {
     // network first, so a new version shows up as soon as there is signal
     e.respondWith(fetch(req).then(res => {
       const copy = res.clone();
-      caches.open(CACHE).then(c => c.put("index.html", copy));
+      caches.open(CACHE).then(c => c.put(new URL(req.url).pathname.endsWith("/") ? "index.html" : req.url.split("#")[0].split("?")[0], copy));
       return res;
-    }).catch(() => caches.match("index.html")));
+    }).catch(() => caches.match(req, { ignoreSearch: true }).then(hit => hit || caches.match("index.html"))));
     return;
   }
   e.respondWith(caches.match(req).then(hit => hit || fetch(req)));
