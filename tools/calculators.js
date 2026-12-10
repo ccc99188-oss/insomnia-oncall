@@ -1,6 +1,6 @@
 // HTML for the three bedside scales. Scoring logic lives in ../calc.js.
 // Sources: 4AT user guide (the4at.com/userguide); PAWSS form, Maldonado et al. 2015;
-// CIWA-Ar, Sullivan et al. Br J Addict 1989;84:1353-7.
+// CIWA-Ar, Sullivan et al. Br J Addict 1989;84:1353-7; COWS, Wesson & Ling J Psychoactive Drugs 2003;35:253-9.
 
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -97,8 +97,30 @@ ${radios("q_" + it.n, it.a.map((h, v) => ({ v, label: String(v), hint: h })))}</
     body, `題目依 Sullivan 等人 1989 年 CIWA-Ar 原版翻譯（對照 <a href="https://adai.uw.edu/instruments/pdf/Clinical_Institute_Withdrawal_Assessment_for_Alcohol_Revised_67.pdf" target="_blank" rel="noopener">華盛頓大學 ADAI 版表單</a>）；分級依 <span class="tag">ASAM 2020</span>，給藥門檻與重評間隔請依院內 protocol。CIWA-Ar 是追蹤嚴重度用的，<strong>不是</strong>用來診斷戒斷：感染、疼痛、焦慮都會讓分數升高。本頁不會儲存任何輸入。`, "10 項・總分 0–67");
 }
 
+// ---------- COWS ----------
+function cows() {
+  const items = [
+    { n: "pulse", t: "1. 靜止心跳", s: "病人坐著或躺著 1 分鐘後測量。", o: [[0, "≤80 次/分"], [1, "81–100 次/分"], [2, "101–120 次/分"], [4, ">120 次/分"]] },
+    { n: "sweat", t: "2. 出汗", s: "過去半小時內，排除室溫或活動造成的。", o: [[0, "沒有畏寒或潮紅"], [1, "自述畏寒或潮紅"], [2, "臉潮紅，或看得到臉上濕潤"], [3, "額頭或臉上有汗珠"], [4, "汗水從臉上流下"]] },
+    { n: "restless", t: "3. 坐立不安", s: "評估過程中觀察。", o: [[0, "能安靜坐著"], [1, "自述很難坐著，但做得到"], [3, "手腳頻繁變換姿勢或有多餘動作"], [5, "無法安坐超過幾秒"]] },
+    { n: "pupil", t: "4. 瞳孔大小", s: "依室內光線判斷。", o: [[0, "縮小如針尖，或以室內光線來說大小正常"], [1, "可能比室內光線下應有的大"], [2, "中度放大"], [5, "極度放大，只看得到虹膜邊緣"]] },
+    { n: "ache", t: "5. 骨頭或關節痠痛", s: "原本就有疼痛的病人，只計戒斷造成的增加部分。", o: [[0, "沒有"], [1, "輕微、瀰漫性不適"], [2, "自述嚴重的瀰漫性關節或肌肉痠痛"], [4, "一直搓揉關節或肌肉，不舒服到無法安坐"]] },
+    { n: "nose", t: "6. 流鼻水或流淚", s: "排除感冒或過敏造成的。", o: [[0, "沒有"], [1, "鼻塞，或眼睛異常濕潤"], [2, "流鼻水或流淚"], [4, "鼻水流不停，或眼淚流下臉頰"]] },
+    { n: "gi", t: "7. 腸胃不適", s: "過去半小時內。", o: [[0, "沒有腸胃症狀"], [1, "胃痙攣"], [2, "噁心或稀便"], [3, "嘔吐或腹瀉"], [5, "多次腹瀉或嘔吐"]] },
+    { n: "tremor", t: "8. 顫抖", s: "請病人雙手向前伸直，觀察。", o: [[0, "沒有顫抖"], [1, "摸得到，但看不到"], [2, "看得到輕微顫抖"], [4, "明顯顫抖或肌肉抽動"]] },
+    { n: "yawn", t: "9. 打哈欠", s: "評估過程中觀察。", o: [[0, "沒有"], [1, "評估中打 1–2 次"], [2, "評估中打 3 次以上"], [4, "每分鐘好幾次"]] },
+    { n: "anxiety", t: "10. 焦慮或易怒", s: "", o: [[0, "沒有"], [1, "自述越來越煩躁或焦慮"], [2, "明顯煩躁或焦慮"], [4, "煩躁或焦慮到難以完成評估"]] },
+    { n: "goose", t: "11. 起雞皮疙瘩", s: "", o: [[0, "皮膚平滑"], [3, "摸得到雞皮疙瘩，或手臂汗毛豎起"], [5, "明顯的雞皮疙瘩"]] },
+  ];
+  const body = items.map(it => `<fieldset class="item item-ciwa"><legend>${it.t}</legend>${it.s ? `<p class="item-s">${it.s}</p>` : ""}
+${radios("q_" + it.n, it.o.map(([v, h]) => ({ v, label: String(v), hint: h })))}</fieldset>`).join("");
+  return shell("cows", "COWS 鴉片類戒斷嚴重度", "11 項，由臨床人員評分，總分 0–48 分。只計和 opioid 戒斷有關的部分，例如剛走動造成的心跳快不計分。",
+    body, `題目依 Wesson 與 Ling 2003 年 COWS 原版翻譯（對照 <a href="https://nida.nih.gov/sites/default/files/ClinicalOpiateWithdrawalScale.pdf" target="_blank" rel="noopener">NIDA 發布的表單</a>）；分級依原表：5–12 輕度、13–24 中度、25–36 中重度、>36 重度。處置請依院內 protocol。本頁不會儲存任何輸入。`, "11 項・總分 0–48");
+}
+
 module.exports = {
   "4at": () => fourAT(),
   pawss: () => pawss(),
   ciwa: () => ciwa(),
+  cows: () => cows(),
 };

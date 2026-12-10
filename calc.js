@@ -19,6 +19,17 @@
         return { level: "low", text: "<10 分，輕度：支持性照顧，持續監測；通常不需要 BZD。" };
       }
     },
+    "cows": {
+      max: 48,
+      items: ["q_pulse", "q_sweat", "q_restless", "q_pupil", "q_ache", "q_nose", "q_gi", "q_tremor", "q_yawn", "q_anxiety", "q_goose"],
+      band: function (t) {
+        if (t > 36) return { level: "high", text: ">36 分，重度戒斷。" };
+        if (t >= 25) return { level: "high", text: "25–36 分，中重度戒斷。" };
+        if (t >= 13) return { level: "mid", text: "13–24 分，中度戒斷。" };
+        if (t >= 5) return { level: "low", text: "5–12 分，輕度戒斷。" };
+        return { level: "low", text: "<5 分：未達原表的輕度分級（從 5 分起分級）。" };
+      }
+    },
     "pawss": { max: 10 }
   };
 

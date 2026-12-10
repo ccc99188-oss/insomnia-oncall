@@ -52,7 +52,7 @@ const IDS = {
   "### 第二層：高風險病人": "tier2", "## 特殊族群速查": "special", "## 譫妄（delirium）：值班時的辨認與處理": "delirium",
   "### 篩檢工具": "delirium-screen", "### 找原因：值班時的檢查清單": "delirium-causes",
   "### 第一線：非藥物處置": "delirium-nondrug", "### 藥物：只用在特定情況": "delirium-drugs", "## 戒斷（withdrawal）：值班時的辨認與處理": "withdrawal", "### 酒精戒斷": "alcohol",
-  "### BZD 與 Z-drug 戒斷": "bzd-withdrawal", "## 醫囑、病歷、交班範本": "orders", "## 指引對照表與三個矛盾": "guidelines",
+  "### BZD 與 Z-drug 戒斷": "bzd-withdrawal", "### Opioid 與尼古丁": "opioid-nicotine", "## 醫囑、病歷、交班範本": "orders", "## 指引對照表與三個矛盾": "guidelines",
   "## 案例練習": "cases", "## 參考文獻": "references", "## 延伸：助眠藥有效，卻減不下來時": "eight-factors",
 };
 for (const [h, id] of Object.entries(IDS)) {
@@ -162,6 +162,70 @@ opt("\n藥物劑量為一般成人起始劑量的參考值。實際使用請依�
   dmust(H, `### 不要做的事\n\n<div class="dont-box">\n\n${body}\n\n</div>\n\n${H}`, "藥物小節");
 
   s = s.slice(0, D0) + d + s.slice(D1);
+}
+
+// 11. withdrawal chapter laid out for the night shift (same text, new order) + COWS calculator
+{
+  const W0 = s.indexOf("## 戒斷（withdrawal）"), W1 = s.indexOf("## 醫囑、病歷、交班範本");
+  if (W0 < 0 || W1 < 0) throw new Error("找不到「戒斷」或「醫囑」章節");
+  let w = s.slice(W0, W1);
+  const wmust = (a, b, label) => {
+    if (!w.includes(a)) throw new Error(`戒斷章找不到：${label}\n  「${a.slice(0, 60)}…」\n請更新 tools/sync-from-doc.js 第 11 段。`);
+    w = w.split(a).join(b);
+  };
+  const cut = (start, end, label) => { // remove text from start up to (not including) end, return it
+    const a = w.indexOf(start), b = w.indexOf(end, a + 1);
+    if (a < 0 || b < 0) throw new Error(`戒斷章找不到段落：${label}`);
+    const t = w.slice(a, b); w = w.slice(0, a) + w.slice(b); return t;
+  };
+  const items = t => t.split("\n").filter(l => /^\d+\. /.test(l)).map(l => l.replace(/^\d+\. /, ""));
+
+  // a. 5-minute action card: alcohol vs. a long-term BZD user whose drug was not continued
+  wmust("**不是**用來診斷戒斷 [ASAM 2020]。\n",
+    "**不是**用來診斷戒斷 [ASAM 2020]。\n\n<div class=\"action-card\">\n**值班 5 分鐘：先分兩條路**\n\n" +
+    "**酒精**\n\n" +
+    "1. **先問**：最後一次喝酒是什麼時候；過去戒斷有沒有發生過癲癇或 DT。\n" +
+    "2. **評估風險**：入院時做 [PAWSS](#calc-pawss)，≥4 分表示嚴重戒斷風險高。\n" +
+    "3. **追蹤嚴重度**：[CIWA-Ar](#calc-ciwa) 評分，依症狀給 BZD。\n" +
+    "4. **支持性照顧與 thiamine**：矯正 K、Mg、phosphate 與血糖；營養不良或嚴重戒斷給 parenteral thiamine。[處理 ›](#alcohol)\n\n" +
+    "**長期吃 BZD 或安眠藥，住院沒續開**\n\n" +
+    "- 補回原藥與原劑量；無法口服時改用 lorazepam 注射劑，並監測意識與呼吸。[BZD 戒斷 ›](#bzd-withdrawal)\n\n" +
+    "Opioid 用 [COWS](#calc-cows) 評估、尼古丁可給貼片：[見下方 ›](#opioid-nicotine)\n\n</div>\n",
+    "章首段落");
+
+  // b. escalation criteria move up, as a red box right before the alcohol section
+  const esc = cut("### 什麼時候要升級處理", "### 病歷與交班", "什麼時候要升級處理");
+  const escBody = esc.replace(/^### 什麼時候要升級處理[^\n]*\n/, "").trim();
+  wmust("### 酒精戒斷 {#alcohol}\n",
+    `### 什麼時候要升級處理 {#withdrawal-escalate}\n\n<div class="dont-box">\n\n${escBody}\n\n</div>\n\n### 酒精戒斷 {#alcohol}\n`, "酒精戒斷標題");
+
+  // c. CIWA-Ar item list repeats the calculator
+  cut("CIWA-Ar 有 10 個項目", "| CIWA-Ar | 嚴重度 | 處置方向 |", "CIWA-Ar 項目說明");
+
+  // d. six treatment points → routine care / severe cases
+  const tx = cut("**處理**\n", "| 用途 | 藥物 |", "處理六點");
+  const pts = items(tx);
+  if (pts.length !== 6 || !/^\*\*支持性照顧/.test(pts[0]) || !/^\*\*震顫性譫妄/.test(pts[5])) throw new Error("戒斷章「處理」不是預期的六點，請更新第 11 段");
+
+  // e. "don't" list becomes a red box above the drug table
+  const dont = cut("### 不要做的事\n", "### 病歷與交班", "不要做的事");
+  const dontBody = dont.replace("### 不要做的事\n", "").trim();
+  wmust("| 用途 | 藥物 |",
+    "**一般處置**\n\n" + pts.slice(0, 3).map((p, i) => `${i + 1}. ${p}`).join("\n") + "\n\n" +
+    "**嚴重情況**（同時看[升級條件](#withdrawal-escalate)）\n\n" + pts.slice(3).map((p, i) => `${i + 1}. ${p}`).join("\n") + "\n\n" +
+    `<div class="dont-box">\n\n**不要做的事**\n\n${dontBody}\n\n</div>\n\n| 用途 | 藥物 |`, "藥物表");
+
+  // f. COWS calculator under the opioid line
+  wmust("- **Opioid**：用 COWS 評估。", "- **Opioid**：用 [COWS](#calc-cows) 評估。", "Opioid COWS");
+  const on = w.indexOf("### Opioid 與尼古丁");
+  const next = w.indexOf("\n### ", on + 5);
+  if (on < 0 || next < 0) throw new Error("戒斷章找不到「Opioid 與尼古丁」");
+  w = w.slice(0, next) + "\n\n{{CALC:cows}}\n" + w.slice(next);
+
+  s = s.slice(0, W0) + w + s.slice(W1);
+  if (!s.includes("pubmed.ncbi.nlm.nih.gov/12924748"))
+    must("(https://www.the4at.com/userguide).\n", "(https://www.the4at.com/userguide).\n" +
+      "20. Wesson DR, Ling W. [The Clinical Opiate Withdrawal Scale (COWS)](https://pubmed.ncbi.nlm.nih.gov/12924748/). *J Psychoactive Drugs.* 2003;35(2):253–259.\n", "COWS 出處");
 }
 
 // 9. safety net: the public site must not carry internal codes

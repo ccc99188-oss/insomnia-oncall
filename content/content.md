@@ -269,6 +269,24 @@ Dexmedetomidine（台中榮總品項：Precedex 普利斯德注射劑 200 mcg/2 
 
 住院第 1–3 天出現睡不著、焦躁、手抖、冒汗、心跳快，要先想到戒斷。最需要注意的是酒精與 BZD 戒斷，兩者都可能造成癲癇或譫妄，嚴重時會致命。處理原則是給同一類的藥（BZD），依症狀調整劑量。CIWA-Ar 用來追蹤嚴重度、決定何時給藥，**不是**用來診斷戒斷 [ASAM 2020]。
 
+<div class="action-card">
+**值班 5 分鐘：先分兩條路**
+
+**酒精**
+
+1. **先問**：最後一次喝酒是什麼時候；過去戒斷有沒有發生過癲癇或 DT。
+2. **評估風險**：入院時做 [PAWSS](#calc-pawss)，≥4 分表示嚴重戒斷風險高。
+3. **追蹤嚴重度**：[CIWA-Ar](#calc-ciwa) 評分，依症狀給 BZD。
+4. **支持性照顧與 thiamine**：矯正 K、Mg、phosphate 與血糖；營養不良或嚴重戒斷給 parenteral thiamine。[處理 ›](#alcohol)
+
+**長期吃 BZD 或安眠藥，住院沒續開**
+
+- 補回原藥與原劑量；無法口服時改用 lorazepam 注射劑，並監測意識與呼吸。[BZD 戒斷 ›](#bzd-withdrawal)
+
+Opioid 用 [COWS](#calc-cows) 評估、尼古丁可給貼片：[見下方 ›](#opioid-nicotine)
+
+</div>
+
 ### 常見戒斷物質與時間
 
 | 物質 | 開始時間 | 主要表現 | 危險性 |
@@ -280,6 +298,19 @@ Dexmedetomidine（台中榮總品項：Precedex 普利斯德注射劑 200 mcg/2 
 | 尼古丁 | 數小時內 | 焦躁、失眠、渴求、注意力差 | 不危險，但常被當成失眠 |
 
 時間點為一般臨床參考 [臨床經驗]。
+
+### 什麼時候要升級處理 {#withdrawal-escalate}
+
+<div class="dont-box">
+
+出現下列任一情況，就要轉 ICU 或找上級醫師、會診：
+
+- CIWA-Ar ≥19，或給藥後分數持續不降
+- 癲癇發作或 DT
+- 需要大量 BZD 才能控制症狀
+- 生命徵象不穩定，或出現呼吸抑制
+
+</div>
 
 ### 酒精戒斷 {#alcohol}
 
@@ -296,8 +327,6 @@ Dexmedetomidine（台中榮總品項：Precedex 普利斯德注射劑 200 mcg/2 
 
 **CIWA-Ar：追蹤嚴重度**
 
-CIWA-Ar 有 10 個項目，總分 0–67 分：噁心嘔吐、顫抖、陣發性出汗、焦慮、躁動、觸覺異常、聽覺異常、視覺異常，各 0–7 分；頭痛 0–7 分；定向感 0–4 分。
-
 | CIWA-Ar | 嚴重度 | 處置方向 |
 | --- | --- | --- |
 | <10 | 輕度 | 支持性照顧，持續監測；通常不需要 BZD |
@@ -308,14 +337,28 @@ CIWA-Ar 有 10 個項目，總分 0–67 分：噁心嘔吐、顫抖、陣發性
 
 {{CALC:ciwa}}
 
-**處理**
+**一般處置**
 
 1. **支持性照顧**：安靜環境、補充水分；矯正 K、Mg、phosphate 與血糖。
 2. **Thiamine，預防 Wernicke encephalopathy**：營養不良、嚴重或複雜的戒斷、ICU 病人給 parenteral thiamine [ASAM 2020]；常見做法是 100 mg IV 或 IM 每天一次、連續 3–5 天，但沒有共識劑量。懷疑 Wernicke encephalopathy 時，parenteral 治療至少 5 天，之後改口服 [NICE CG100]。三大症狀是意識混亂、步態不穩、眼球運動異常，但同時出現的病人只是少數。
 3. **BZD 是第一線**，依 CIWA-Ar **症狀觸發給藥**優於固定劑量，可縮短住院天數、減少總藥量 [ASAM 2020]、[NICE CG100]。
-4. **重度、BZD 反應差**：phenobarbital 可作為替代或輔助，但須由熟悉此藥的醫師在可監測的環境使用 [ASAM 2020]。
-5. **戒斷癲癇**：給短效 BZD（如 lorazepam）；不要用 phenytoin [NICE CG100]。
-6. **震顫性譫妄（DT）**：意識混亂加上自主神經不穩定，屬醫療急症。第一線是口服 lorazepam，症狀持續或無法口服時改 parenteral lorazepam 或 haloperidol [NICE CG100]；通常需要 ICU 照護。
+
+**嚴重情況**（同時看[升級條件](#withdrawal-escalate)）
+
+1. **重度、BZD 反應差**：phenobarbital 可作為替代或輔助，但須由熟悉此藥的醫師在可監測的環境使用 [ASAM 2020]。
+2. **戒斷癲癇**：給短效 BZD（如 lorazepam）；不要用 phenytoin [NICE CG100]。
+3. **震顫性譫妄（DT）**：意識混亂加上自主神經不穩定，屬醫療急症。第一線是口服 lorazepam，症狀持續或無法口服時改 parenteral lorazepam 或 haloperidol [NICE CG100]；通常需要 ICU 照護。
+
+<div class="dont-box">
+
+**不要做的事**
+
+- **不要用 CIWA-Ar 診斷戒斷**：感染、疼痛、焦慮都會讓分數升高 [ASAM 2020]。
+- **不要只用 antipsychotic 處理酒精戒斷的躁動**：antipsychotic 只作為 BZD 之外的輔助 [ASAM 2020]。
+- **不要用 phenytoin 治療戒斷癲癇** [NICE CG100]。
+- **不要突然停掉長期使用的 BZD** [BZD Tapering 2025]。
+
+</div>
 
 | 用途 | 藥物 | 台中榮總品項 | 常用劑量 | 注意 |
 | --- | --- | --- | --- | --- |
@@ -335,26 +378,13 @@ Chlordiazepoxide 台中榮總未收載。
 - **已經出現戒斷症狀**：給原本的藥；無法口服時改用 lorazepam 注射劑，並監測意識與呼吸 [臨床經驗]。
 - **需要減藥時**：交給 primary team 或門診處理，依 [BZD Tapering 2025] 個別化地慢慢減量。
 
-### Opioid 與尼古丁
+### Opioid 與尼古丁 {#opioid-nicotine}
 
-- **Opioid**：用 COWS 評估。正在接受 methadone 或 buprenorphine 維持治療的病人，住院時要確認劑量並續開，不要中斷 [臨床經驗]。台中榮總品項：Methadone 美沙冬濃縮內服液 10 mg/mL、Desud Plus 解佳益舌下錠 8/2 mg。
+- **Opioid**：用 [COWS](#calc-cows) 評估。正在接受 methadone 或 buprenorphine 維持治療的病人，住院時要確認劑量並續開，不要中斷 [臨床經驗]。台中榮總品項：Methadone 美沙冬濃縮內服液 10 mg/mL、Desud Plus 解佳益舌下錠 8/2 mg。
 - **尼古丁**：吸菸的病人住院後焦躁、睡不著，先想到尼古丁戒斷，可給尼古丁貼片 [臨床經驗]。台中榮總品項：NicotineLL 克菸貼片 20（14 mg/24 hr）、NicotineLL 克菸貼片 30（21 mg/24 hr）。
 
-### 不要做的事
 
-- **不要用 CIWA-Ar 診斷戒斷**：感染、疼痛、焦慮都會讓分數升高 [ASAM 2020]。
-- **不要只用 antipsychotic 處理酒精戒斷的躁動**：antipsychotic 只作為 BZD 之外的輔助 [ASAM 2020]。
-- **不要用 phenytoin 治療戒斷癲癇** [NICE CG100]。
-- **不要突然停掉長期使用的 BZD** [BZD Tapering 2025]。
-
-### 什麼時候要升級處理
-
-出現下列任一情況，就要轉 ICU 或找上級醫師、會診：
-
-- CIWA-Ar ≥19，或給藥後分數持續不降
-- 癲癇發作或 DT
-- 需要大量 BZD 才能控制症狀
-- 生命徵象不穩定，或出現呼吸抑制
+{{CALC:cows}}
 
 ### 病歷與交班
 
@@ -462,6 +492,7 @@ P: 1. 補開 zolpidem 5 mg ST（住院首次，先用較低劑量）
 17. Sullivan JT, et al. [Assessment of alcohol withdrawal: the revised Clinical Institute Withdrawal Assessment for Alcohol scale (CIWA-Ar)](https://pubmed.ncbi.nlm.nih.gov/2597811/). *Br J Addict.* 1989;84(11):1353–1357.
 18. Maldonado JR, et al. [Prospective validation study of the Prediction of Alcohol Withdrawal Severity Scale (PAWSS) in medically ill inpatients](https://pubmed.ncbi.nlm.nih.gov/25999438/). *Alcohol Alcohol.* 2015;50(5):509–518.
 19. [4AT – rapid clinical test for delirium：User guide](https://www.the4at.com/userguide).
+20. Wesson DR, Ling W. [The Clinical Opiate Withdrawal Scale (COWS)](https://pubmed.ncbi.nlm.nih.gov/12924748/). *J Psychoactive Drugs.* 2003;35(2):253–259.
 
 
 ## 延伸：助眠藥有效，卻減不下來時 {#eight-factors}

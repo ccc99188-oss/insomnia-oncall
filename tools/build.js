@@ -294,7 +294,7 @@ function foldSection(src, heading, label) {
 let pageMd = md.split("\n").slice(3).join("\n");
 pageMd = foldSection(pageMd, "## 特殊族群速查", "展開 9 類特殊族群的選藥顧慮（老人、肝腎、OSA、opioid、懷孕等）");
 pageMd = foldSection(pageMd, "## 譫妄（delirium）", "展開譫妄：辨認、4AT 篩檢、找原因、處置與交班");
-pageMd = foldSection(pageMd, "## 戒斷（withdrawal）", "展開戒斷：酒精（CIWA-Ar、PAWSS）、BZD、opioid、升級時機");
+pageMd = foldSection(pageMd, "## 戒斷（withdrawal）", "展開戒斷：酒精（PAWSS、CIWA-Ar）、BZD、opioid（COWS）、升級時機");
 pageMd = foldSection(pageMd, "## 案例練習", "展開 7 題互動案例（作答紀錄會保留）");
 pageMd = foldSection(pageMd, "## 延伸：助眠藥有效，卻減不下來時", "展開干擾睡眠的八大因素與衛教連結");
 pageMd = foldAfter(pageMd, "### 為什麼值班醫師一定要會", "展開：盛行率、後果與 hypoactive 型（{n} 點）");
@@ -320,11 +320,11 @@ const html = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>值班失眠處置｜實習醫學生講義</title>
-<meta name="description" content="值班時病人睡不著怎麼辦？從排除譫妄、戒斷與次發原因，到依睡眠型態與風險選擇助眠藥，附國際指引出處、互動案例練習、藥物搜尋與 4AT、PAWSS、CIWA-Ar 計算器。">
+<meta name="description" content="值班時病人睡不著怎麼辦？從排除譫妄、戒斷與次發原因，到依睡眠型態與風險選擇助眠藥，附國際指引出處、互動案例練習、藥物搜尋與 4AT、PAWSS、CIWA-Ar、COWS 計算器。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="林俊言醫師作品集">
 <meta property="og:title" content="值班常見主訴：病人睡不著怎麼辦？">
-<meta property="og:description" content="實習醫學生值班講義：先排除譫妄、戒斷與次發原因，再依睡眠型態與風險選藥。附 7 個互動案例、藥物搜尋與 4AT、PAWSS、CIWA-Ar 計算器。">
+<meta property="og:description" content="實習醫學生值班講義：先排除譫妄、戒斷與次發原因，再依睡眠型態與風險選藥。附 7 個互動案例、藥物搜尋與 4AT、PAWSS、CIWA-Ar、COWS 計算器。">
 <meta property="og:url" content="https://ccc99188-oss.github.io/insomnia-oncall/">
 <meta property="og:image" content="https://ccc99188-oss.github.io/insomnia-oncall/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -345,7 +345,7 @@ const html = `<!DOCTYPE html>
     <p class="kicker">學習資源・值班常見主訴</p>
     <h1>${esc(title)}</h1>
     <p class="byline">${esc(byline)}</p>
-    <p class="quick"><span>快速工具：</span><a href="pocket.html">一頁口袋卡</a><a href="#drug-search">查藥物</a><a href="#cases">案例練習</a><a href="#calc-4at">4AT</a><a href="#calc-pawss">PAWSS</a><a href="#calc-ciwa">CIWA-Ar</a></p>
+    <p class="quick"><span>快速工具：</span><a href="pocket.html">一頁口袋卡</a><a href="#drug-search">查藥物</a><a href="#cases">案例練習</a><a href="#calc-4at">4AT</a><a href="#calc-pawss">PAWSS</a><a href="#calc-ciwa">CIWA-Ar</a><a href="#calc-cows">COWS</a></p>
     <p class="legend"><span class="tag">指引出處</span> 有國際指引根據　<span class="tag tag-exp">臨床經驗</span> 沒有直接證據，屬臨床經驗</p>
   </div>
 </header>
@@ -371,6 +371,7 @@ ${body}
   <a href="#calc-4at"><b>4AT</b><span>譫妄快速篩檢・4 題</span></a>
   <a href="#calc-pawss"><b>PAWSS</b><span>嚴重酒精戒斷風險・入院時</span></a>
   <a href="#calc-ciwa"><b>CIWA-Ar</b><span>酒精戒斷嚴重度・給藥後重評</span></a>
+  <a href="#calc-cows"><b>COWS</b><span>鴉片類戒斷嚴重度</span></a>
 </div>
 <nav class="tabbar" aria-label="快速工具">
   <button type="button" data-sheet="toc" aria-expanded="false" aria-controls="toc"><span class="ti">☰</span>目錄</button>
