@@ -34,6 +34,15 @@
     var box = form.querySelector(".calc-result");
     box.classList.remove("lvl-low", "lvl-mid", "lvl-high");
     if (level) box.classList.add("lvl-" + level);
+    // mirror the score in the collapsed header so it stays visible when folded
+    var wrap = form.closest("details");
+    var badge = wrap && wrap.querySelector(".calc-sum-score");
+    if (badge) {
+      var has = typeof total === "number";
+      badge.hidden = !has;
+      badge.textContent = has ? total + " 分" : "";
+      badge.className = "calc-sum-score" + (level ? " lvl-" + level : "");
+    }
   }
 
   function update(form) {
@@ -74,4 +83,20 @@
     form.addEventListener("reset", function () { setTimeout(function () { update(form); }, 0); });
     update(form);
   });
+
+  // links such as #calc-ciwa open the calculator they point to
+  function openFromHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    if (el && el.tagName === "DETAILS" && el.classList.contains("calc-box") && !el.open) {
+      el.open = true;
+      el.scrollIntoView();
+    }
+  }
+  window.addEventListener("hashchange", openFromHash);
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#calc-"]');
+    if (a && a.getAttribute("href") === location.hash) openFromHash(); // same hash clicked again
+  });
+  openFromHash();
 })();

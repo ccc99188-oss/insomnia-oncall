@@ -9,9 +9,11 @@ function radios(name, options) {
   return `<div class="opts">${options.map((o, i) => `<label class="opt"><input type="radio" name="${name}" value="${o.v}" data-i="${i}"><span class="opt-v">${esc(o.label)}</span>${o.hint ? `<span class="opt-h">${esc(o.hint)}</span>` : ""}</label>`).join("")}</div>`;
 }
 
-function shell(id, title, intro, body, note) {
-  return `<form class="calc" id="calc-${id}" data-calc="${id}" autocomplete="off" onsubmit="return false">
-<div class="calc-head"><span class="calc-badge">計算器</span><h4>${title}</h4></div>
+function shell(id, title, intro, body, note, meta) {
+  // collapsed by default; the summary shows the score once something is filled in
+  return `<details class="calc-box" id="calc-${id}">
+<summary><span class="calc-badge">計算器</span><span class="calc-sum"><span class="calc-sum-title">${title}</span><span class="calc-sum-meta">${meta}<span class="calc-hint">・點開計分</span></span></span><span class="calc-sum-score" hidden></span><span class="calc-chev" aria-hidden="true"></span></summary>
+<form class="calc" data-calc="${id}" autocomplete="off" onsubmit="return false">
 <p class="calc-intro">${intro}</p>
 ${body}
 <div class="calc-result" aria-live="polite">
@@ -20,7 +22,8 @@ ${body}
   <button type="reset" class="calc-reset">清除</button>
 </div>
 <p class="calc-note">${note}</p>
-</form>`;
+</form>
+</details>`;
 }
 
 // ---------- 4AT ----------
@@ -44,7 +47,7 @@ function fourAT(inline) {
   ];
   const body = items.map(it => `<fieldset class="item"><legend>${it.t}</legend><p class="item-s">${it.s}</p>${radios("q_" + it.n, it.o)}</fieldset>`).join("");
   return shell("4at", "4AT 譫妄快速篩檢", "四題，約 2 分鐘。病人無法配合測驗也能評分（無法測的題目給 2 分）。",
-    body, `依 <a href="https://www.the4at.com/userguide" target="_blank" rel="noopener">4AT 官方使用說明</a>。篩檢結果不等於診斷，陽性時仍要做臨床評估並找原因。本頁不會儲存任何輸入。`);
+    body, `依 <a href="https://www.the4at.com/userguide" target="_blank" rel="noopener">4AT 官方使用說明</a>。篩檢結果不等於診斷，陽性時仍要做臨床評估並找原因。本頁不會儲存任何輸入。`, "4 題・約 2 分鐘");
 }
 
 // ---------- PAWSS ----------
@@ -69,7 +72,7 @@ ${radios("gate", [{ v: 1, label: "是", hint: "繼續計分" }, { v: 0, label: "
 <fieldset class="item pawss-scored"><legend>B. 問病人（每項 1 分）</legend>${B.map((q, i) => cb(q, i + 1)).join("")}</fieldset>
 <fieldset class="item pawss-scored"><legend>C. 臨床證據（每項 1 分）</legend>${C.map((q, i) => cb(q, i + 9)).join("")}</fieldset>`;
   return shell("pawss", "PAWSS 嚴重酒精戒斷風險", "入院時用來預測哪些人會發生中重度（併發症）酒精戒斷，總分 0–10 分。",
-    body, `題目依 <a href="https://pubmed.ncbi.nlm.nih.gov/25999438/" target="_blank" rel="noopener">Maldonado 等人 2015 年</a> PAWSS 表單翻譯。PAWSS 是篩檢工具，用來決定誰需要密切監測或預防性治療，不是用來診斷戒斷 <span class="tag">ASAM 2020</span>。本頁不會儲存任何輸入。`);
+    body, `題目依 <a href="https://pubmed.ncbi.nlm.nih.gov/25999438/" target="_blank" rel="noopener">Maldonado 等人 2015 年</a> PAWSS 表單翻譯。PAWSS 是篩檢工具，用來決定誰需要密切監測或預防性治療，不是用來診斷戒斷 <span class="tag">ASAM 2020</span>。本頁不會儲存任何輸入。`, "10 題・入院時評估風險");
 }
 
 // ---------- CIWA-Ar ----------
@@ -91,7 +94,7 @@ function ciwa() {
   const body = items.map(it => `<fieldset class="item item-ciwa"><legend>${it.t}</legend><p class="item-s">${it.s}</p>
 ${radios("q_" + it.n, it.a.map((h, v) => ({ v, label: String(v), hint: h })))}</fieldset>`).join("");
   return shell("ciwa", "CIWA-Ar 酒精戒斷嚴重度", "10 項，總分 0–67 分。病人需要能回答問題；給藥後約 1 小時重新評分。",
-    body, `題目依 Sullivan 等人 1989 年 CIWA-Ar 原版翻譯（對照 <a href="https://adai.uw.edu/instruments/pdf/Clinical_Institute_Withdrawal_Assessment_for_Alcohol_Revised_67.pdf" target="_blank" rel="noopener">華盛頓大學 ADAI 版表單</a>）；分級依 <span class="tag">ASAM 2020</span>，給藥門檻與重評間隔請依院內 protocol。CIWA-Ar 是追蹤嚴重度用的，<strong>不是</strong>用來診斷戒斷：感染、疼痛、焦慮都會讓分數升高。本頁不會儲存任何輸入。`);
+    body, `題目依 Sullivan 等人 1989 年 CIWA-Ar 原版翻譯（對照 <a href="https://adai.uw.edu/instruments/pdf/Clinical_Institute_Withdrawal_Assessment_for_Alcohol_Revised_67.pdf" target="_blank" rel="noopener">華盛頓大學 ADAI 版表單</a>）；分級依 <span class="tag">ASAM 2020</span>，給藥門檻與重評間隔請依院內 protocol。CIWA-Ar 是追蹤嚴重度用的，<strong>不是</strong>用來診斷戒斷：感染、疼痛、焦慮都會讓分數升高。本頁不會儲存任何輸入。`, "10 項・總分 0–67");
 }
 
 module.exports = {
