@@ -216,7 +216,27 @@ ${link("orders", box(380, 612, 300, 48, "plain") + t(380, 640, "寫醫囑、病�
 // ---------- page ----------
 const title = md.match(/^# (.*)$/m)[1];
 const byline = md.split("\n")[2];
-const body = render(md.split("\n").slice(3).join("\n"));
+// long reference blocks start folded on the page (headings stay visible for the TOC)
+function foldAfter(src, heading, label) {
+  const lines = src.split("\n");
+  const h = lines.findIndex(l => l.startsWith(heading));
+  if (h < 0) throw new Error("fold: heading not found: " + heading);
+  let a = h + 1;
+  while (a < lines.length && !lines[a].trim()) a++;
+  const isTable = lines[a].startsWith("|");
+  const re = isTable ? /^\|/ : /^\d+\. /;
+  let b = a;
+  while (b < lines.length && re.test(lines[b])) b++;
+  const n = isTable ? b - a - 2 : b - a;
+  lines.splice(b, 0, "", "</details>");
+  lines.splice(a, 0, `<details class="fold">`, `<summary>${label.replace("{n}", n)}</summary>`, "");
+  return lines.join("\n");
+}
+let pageMd = md.split("\n").slice(3).join("\n");
+pageMd = foldAfter(pageMd, "### 失眠治療主指引", "展開 {n} 份失眠治療指引的重點");
+pageMd = foldAfter(pageMd, "### 值班情境搭配的指引", "展開 {n} 份值班情境指引的重點");
+pageMd = foldAfter(pageMd, "## 參考文獻", "展開 {n} 筆參考文獻");
+const body = render(pageMd);
 
 const tocHtml = toc.map(c =>
   `<li><a href="#${c.id}">${inline(c.text)}</a>` +

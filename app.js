@@ -2,6 +2,27 @@
 (function () {
   var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
 
+  // a link into folded content opens the folds around its target
+  function openAncestors(el) {
+    var d = el && el.parentElement && el.parentElement.closest("details");
+    while (d) { d.open = true; d = d.parentElement && d.parentElement.closest("details"); }
+  }
+  function openHashTarget() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    if (el && el.parentElement && el.parentElement.closest("details:not([open])")) { openAncestors(el); el.scrollIntoView(); }
+  }
+  window.addEventListener("hashchange", openHashTarget);
+  openHashTarget();
+
+  // print the folded reference blocks open, then restore
+  var printed = [];
+  window.addEventListener("beforeprint", function () {
+    printed = Array.prototype.filter.call(document.querySelectorAll("details.fold"), function (d) { return !d.open; });
+    printed.forEach(function (d) { d.open = true; });
+  });
+  window.addEventListener("afterprint", function () { printed.forEach(function (d) { d.open = false; }); });
+
   // ---------- cases ----------
   var VERDICT = { "true": "✓ 最佳處置：", "partial": "△ 可以，但不是最佳：", "false": "✗ 不建議：" };
   var cases = document.querySelectorAll("[data-case]");
@@ -128,6 +149,7 @@
     a.href = "#" + item.el.id;
     a.textContent = (item.head ? item.head.textContent : "") + " → 看原表";
     a.addEventListener("click", function () {
+      openAncestors(item.el);
       item.el.classList.remove("flash");
       void item.el.offsetWidth;
       item.el.classList.add("flash");
