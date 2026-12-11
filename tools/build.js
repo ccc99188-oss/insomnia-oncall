@@ -345,6 +345,7 @@ const html = `<!DOCTYPE html>
 <a class="skip" href="#main">跳到主要內容</a>
 <header class="hero">
   <div class="hero-inner">
+    <a class="back" href="https://chunyenlin.com/">← 回作品集</a>
     <p class="kicker">學習資源・值班常見主訴</p>
     <h1>${esc(title)}</h1>
     <p class="byline">${esc(byline)}</p>
@@ -365,7 +366,7 @@ ${body}
 </div>
 <footer class="site-footer">
   <p>本頁為醫學教育用途，內容整理自所列國際指引與臨床經驗，不能取代個別病人的臨床判斷。藥物劑量為一般成人起始劑量參考，實際使用請依仿單、院內處方集與病人狀況調整。台中榮總品項依該院藥品手冊整理，品項與供貨會變動。</p>
-  <p>最後更新 2026-12-10 ・ <a href="https://chunyenlin.com/">回到林俊言醫師作品集</a></p>
+  <p>最後更新 2026-12-10 ・ <a href="https://chunyenlin.com/">回作品集</a></p>
 </footer>
 <button class="to-top" type="button" aria-label="回到頁首" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <div class="sheet-backdrop" aria-hidden="true"></div>
