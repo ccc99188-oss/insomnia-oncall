@@ -328,8 +328,8 @@ const html = `<!DOCTYPE html>
 <meta property="og:site_name" content="林俊言醫師作品集">
 <meta property="og:title" content="值班常見主訴：病人睡不著怎麼辦？">
 <meta property="og:description" content="實習醫學生值班講義：先排除譫妄、戒斷與次發原因，再依睡眠型態與風險選藥。附 7 個互動案例、藥物搜尋與 4AT、PAWSS、CIWA-Ar、COWS 計算器。">
-<meta property="og:url" content="https://ccc99188-oss.github.io/insomnia-oncall/">
-<meta property="og:image" content="https://ccc99188-oss.github.io/insomnia-oncall/og-image.png">
+<meta property="og:url" content="https://chunyenlin.com/insomnia-oncall/">
+<meta property="og:image" content="https://chunyenlin.com/insomnia-oncall/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="zh_TW">
@@ -365,7 +365,7 @@ ${body}
 </div>
 <footer class="site-footer">
   <p>本頁為醫學教育用途，內容整理自所列國際指引與臨床經驗，不能取代個別病人的臨床判斷。藥物劑量為一般成人起始劑量參考，實際使用請依仿單、院內處方集與病人狀況調整。台中榮總品項依該院藥品手冊整理，品項與供貨會變動。</p>
-  <p>最後更新 2026-12-10 ・ <a href="https://ccc99188-oss.github.io/">回到林俊言醫師作品集</a></p>
+  <p>最後更新 2026-12-10 ・ <a href="https://chunyenlin.com/">回到林俊言醫師作品集</a></p>
 </footer>
 <button class="to-top" type="button" aria-label="回到頁首" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <div class="sheet-backdrop" aria-hidden="true"></div>
@@ -449,8 +449,8 @@ const pocketHtml = `<!DOCTYPE html>
 <meta property="og:site_name" content="林俊言醫師作品集">
 <meta property="og:title" content="值班口袋卡：病人睡不著（一頁版）">
 <meta property="og:description" content="看、問、排、選、寫：值班五步驟、依風險選藥、醫囑與交班要點，可存到手機或印成一張 A4。">
-<meta property="og:url" content="https://ccc99188-oss.github.io/insomnia-oncall/pocket.html">
-<meta property="og:image" content="https://ccc99188-oss.github.io/insomnia-oncall/og-image.png">
+<meta property="og:url" content="https://chunyenlin.com/insomnia-oncall/pocket.html">
+<meta property="og:image" content="https://chunyenlin.com/insomnia-oncall/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="zh_TW">
@@ -487,7 +487,7 @@ const pocketHtml = `<!DOCTYPE html>
     <p><a href="./#calc-4at">4AT</a> 譫妄篩檢，≥4 分可能是譫妄 ・ <a href="./#calc-pawss">PAWSS</a> 嚴重酒精戒斷風險，≥4 分高風險 ・ <a href="./#calc-ciwa">CIWA-Ar</a> 戒斷嚴重度：&lt;10 輕度、10–18 中度、≥19 重度</p>
   </section>
 </main>
-<footer class="pocket-foot">林俊言醫師 ・ 實習醫學生教學講義 ・ 2026-12-10 ・ 劑量為一般成人起始劑量參考，請依仿單、院內處方集與病人狀況調整。完整內容與出處：ccc99188-oss.github.io/insomnia-oncall</footer>
+<footer class="pocket-foot">林俊言醫師 ・ 實習醫學生教學講義 ・ 2026-12-10 ・ 劑量為一般成人起始劑量參考，請依仿單、院內處方集與病人狀況調整。完整內容與出處：chunyenlin.com/insomnia-oncall</footer>
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js'); });
