@@ -125,7 +125,7 @@
 | Quetiapine | Utapine 優達平膜衣錠 25 mg；Qting 康停懸液劑 25 mg/mL | 12.5–25 mg；12.5 mg 可用懸液劑 0.5 mL | **只用於**合併譫妄躁動或精神病症狀 | Orthostatic hypotension、QTc、代謝副作用 | [EU 2023] 不建議用於失眠；[Beers 2023] 避免；譫妄躁動時使用屬 [臨床經驗] |
 | Lemborexant | Dayvigo 達衛眠錠 5 mg | 5 mg | 睡眠維持困難、想避開 GABA 類藥物 | 隔天嗜睡；嚴重肝功能不全避免 | [EU 2023] orexin antagonist 可用至 3 個月 |
 | Suvorexant | 台中榮總未收載 | — | — | — | [AASM 2017] 用於睡眠維持 |
-| Melatonin | Somn Well XR 亞眠靚長效錠 2 mg | 2 mg | ICU 病人、預防譫妄 | 副作用少 | [PADIS 2025] ICU 建議使用；[EU 2023] 不建議用於慢性失眠 |
+| Melatonin | Somn Well XR 亞眠靚長效錠 2 mg | 2 mg | ICU 病人、預防譫妄 | 副作用少 | [PADIS 2025] ICU 建議使用；[EU 2023] 長效劑型可用於 ≥55 歲慢性失眠，最長 3 個月；不建議速效劑型 |
 
 **避免**：第一代抗組織胺，例如 Diphenhydramine（台中榮總品項 Benamine 去敏膠囊 50 mg）；Hydroxyzine 台中榮總未收載。Anticholinergic 作用強，老人容易譫妄、尿滯留 [Beers 2023]。
 
@@ -438,9 +438,9 @@ P: 1. 補開 zolpidem 5 mg ST（住院首次，先用較低劑量）
 
 | 指引 | 年份 | 重點 |
 | --- | --- | --- |
-| [AASM：Combination Treatment for Chronic Insomnia Disorder](https://aasm.org/combination-treatment-chronic-insomnia-guideline/) | 2026 | 已在用藥的病人，建議加上 CBT-I；已做 CBT-I 的病人，不建議再加藥。兩項皆為 conditional，證據確定性低 |
-| [VA/DoD：Chronic Insomnia Disorder and OSA（v3.0）](https://www.healthquality.va.gov/HEALTHQUALITY/guidelines/CD/insomnia/I-OSA-CPG_2025-Guideline_final_20250915.pdf) | 2025 | 首次把失眠與 OSA 合併成一份指引；推薦 CBT-I，建議可用 BBT-I |
-| [European Insomnia Guideline（ESRS）](https://pure.uva.nl/ws/files/260029353/Journal_of_Sleep_Research_-_2023_-_Riemann_-_The_European_Insomnia_Guideline.pdf) | 2023 | CBT-I 為第一線；BZD、Z-drug、低劑量 sedating antidepressant 短期 ≤4 週；orexin antagonist 可用至 3 個月；不建議 antihistamine、antipsychotic、melatonin、ramelteon |
+| [AASM：Combination Treatment for Chronic Insomnia Disorder](https://aasm.org/combination-treatment-chronic-insomnia-guideline/) | 2026 | 評估 CBT-I 與藥物同時開始的合併治療：與只用藥相比，建議合併；與只做 CBT-I 相比，不建議合併。兩項皆為 conditional，證據確定性低 |
+| [VA/DoD：Chronic Insomnia Disorder and OSA（v3.0）](https://www.healthquality.va.gov/HEALTHQUALITY/guidelines/CD/insomnia/I-OSA-CPG_2025-Guideline_final_20250915.pdf) | 2025 | 失眠與 OSA 合併為一份指引（2019 年版的更新）；推薦 CBT-I，建議可用 BBT-I |
+| [European Insomnia Guideline（ESRS）](https://pure.uva.nl/ws/files/260029353/Journal_of_Sleep_Research_-_2023_-_Riemann_-_The_European_Insomnia_Guideline.pdf) | 2023 | CBT-I 為第一線；BZD、Z-drug、低劑量 sedating antidepressant 短期 ≤4 週；orexin antagonist 可用至 3 個月；prolonged-release melatonin 可用於 ≥55 歲，最長 3 個月；不建議 antihistamine、antipsychotic、速效 melatonin、ramelteon |
 | [AASM：Pharmacologic Treatment of Chronic Insomnia](https://pmc.ncbi.nlm.nih.gov/articles/PMC5263087/) | 2017 | 依失眠型態逐藥評估；不建議 trazodone、diphenhydramine、melatonin；尚未改版 |
 | [ACP：Management of Chronic Insomnia Disorder](https://pubmed.ncbi.nlm.nih.gov/27136449/) | 2016 | CBT-I 為所有成人的第一線（strong）；CBT-I 無效才短期用藥；尚未改版 |
 
@@ -460,7 +460,7 @@ P: 1. 補開 zolpidem 5 mg ST（住院首次，先用較低劑量）
 ### 三個矛盾（教學討論用）
 
 1. **Trazodone**：AASM 2017 不建議用於慢性失眠，European 2023 接受短期低劑量。住院高風險病人仍常用，這是「指引證據」與「臨床風險權衡」的差別。
-2. **Melatonin**：European 2023 不建議用於慢性失眠，PADIS 2025 卻建議 ICU 使用。兩者族群與目的不同，一個是門診慢性失眠，一個是 ICU 睡眠與譫妄預防。
+2. **Melatonin**：European 2023 不建議用速效劑型治療慢性失眠，只接受 ≥55 歲使用 prolonged-release 劑型（最長 3 個月）；PADIS 2025 卻建議 ICU 使用。兩者族群與目的不同，一個是門診慢性失眠，一個是 ICU 睡眠與譫妄預防。
 3. **CBT-I 與值班**：所有指引都以 CBT-I 為第一線，但值班做不到。長期治療指引和急性處置是兩件事，值班能做的是排除原因、改善環境、短期用藥。
 
 討論題：為什麼證據等級高的指引，不一定能直接套用在你今晚的病人身上？
